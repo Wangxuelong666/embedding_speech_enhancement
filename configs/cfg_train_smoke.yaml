@@ -1,0 +1,67 @@
+network_config:
+  name: pGTCRN_Half
+  n_fft: 512
+  hop_len: 256
+  win_len: 512
+  low_subband: 65
+  high_subband: 64
+  hidden_channels: 16
+  spk_dim: 192
+  cond_dim: 64
+  film_rank: 4
+  mask_scale: 1.5
+  init_with_erb: true
+
+optimizer:
+  lr: 0.001
+
+scheduler:
+  kwargs:
+    warmup_steps: 2
+    decay_until_step: 8
+    max_lr: 1e-3
+    min_lr: 1e-5
+  update_interval: step
+
+loss:
+  n_fft: 512
+  hop_len: 256
+  win_len: 512
+  compress_factor: 0.3
+  lamda_ri: 30.0
+  lamda_mag: 70.0
+  lamda_sisnr: 1.0
+  lamda_spk: 0.0
+
+train_dataset:
+  type: synthetic_smoke
+  n_samples: 8
+  length_in_seconds: 1.0
+
+train_dataloader:
+  batch_size: 4
+  num_workers: 0
+  drop_last: true
+  pin_memory: false
+
+validation_dataset:
+  type: synthetic_smoke
+  n_samples: 4
+  length_in_seconds: 1.0
+
+validation_dataloader:
+  batch_size: 4
+  num_workers: 0
+  pin_memory: false
+
+samplerate: 16000
+
+trainer:
+  epochs: 2
+  save_checkpoint_interval: 1
+  save_sample_interval: 1
+  clip_grad_norm_value: 3.0
+  val_n_jobs: 1
+  val_metric_interval: 1
+  exp_path: ./exps/smoke_test
+  auto_resume: false

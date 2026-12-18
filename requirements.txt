@@ -1,0 +1,12 @@
+torch>=1.11.0
+torchaudio
+numpy
+scipy
+soundfile
+omegaconf
+einops
+tqdm
+joblib
+pesq
+pystoi
+tensorboard
