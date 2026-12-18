@@ -84,19 +84,68 @@ def _active_power(wav: np.ndarray) -> float:
     return float(np.mean(wav[mask] ** 2) + 1e-12)
 
 
+def _read_speech_window(path: Path, sr: int = 16000, max_read_s: float = 6.0) -> np.ndarray:
+    """Fast windowed reader for long utterances (e.g. 30s DNS3 read_speech) with silence retry."""
+    max_frames = int(round(max_read_s * sr))
+    info = sf.info(str(path))
+    total = int(info.frames)
+    if total <= max_frames:
+        wav, _ = sf.read(str(path), dtype="float32")
+    else:
+        start = random.randint(0, total - max_frames)
+        wav, _ = sf.read(str(path), dtype="float32", start=start, stop=start + max_frames)
+        if np.max(np.abs(wav)) < 0.01:
+            mid = max(0, (total - max_frames) // 2)
+            wav, _ = sf.read(str(path), dtype="float32", start=mid, stop=mid + max_frames)
+    if wav.ndim == 2:
+        wav = wav.mean(axis=1)
+    return wav.astype(np.float32)
+
+
+def _apply_random_mic_eq(noisy: np.ndarray, clean: np.ndarray, sr: int = 16000, max_db: float = 8.0):
+    """
+    Applies the EXACT SAME smooth random microphone EQ (spectral tilt + mid-band bell)
+    to both `noisy` and `clean` in the FFT domain, building invariance to cross-microphone
+    frequency coloration (e.g. VCTK mic2 vs VoiceBank mic1) without altering SNR/SIR.
+    """
+    L = len(clean)
+    freqs = np.fft.rfftfreq(L, d=1.0 / sr).astype(np.float32)
+    log_f = np.log2(np.maximum(freqs, 100.0) / 1000.0)  # 0 at 1 kHz, ~+3 at 8 kHz, ~-3.3 at 100 Hz
+
+    # Random spectral tilt across 200 Hz .. 8 kHz + random mid-band bell
+    tilt_db = random.uniform(-max_db, max_db) * (np.clip(log_f, -2.5, 3.0) / 3.0)
+    center_log = random.uniform(-1.3, 2.0)  # ~400 Hz .. 4000 Hz
+    bw = random.uniform(0.6, 1.8)
+    bell_db = random.uniform(-0.6 * max_db, 0.6 * max_db) * np.exp(-0.5 * ((log_f - center_log) / bw) ** 2)
+
+    gain = (10.0 ** ((tilt_db + bell_db) / 20.0)).astype(np.float32)
+    noisy_eq = np.fft.irfft(np.fft.rfft(noisy) * gain, n=L).astype(np.float32)
+    clean_eq = np.fft.irfft(np.fft.rfft(clean) * gain, n=L).astype(np.float32)
+    return noisy_eq, clean_eq
+
+
 class DynamicPSETrainDataset(Dataset):
-    """On-the-fly dynamic mixing dataset for personalized monaural speech enhancement."""
+    """
+    On-the-fly dynamic mixing dataset for personalized monaural speech enhancement.
+    Supports both single-corpus VCTK (88 spks) and expanded VCTK + DNS3 read_speech (~1,800 spks),
+    plus spherical embedding noise regularization and cross-microphone random EQ augmentation.
+    """
 
     def __init__(
         self,
         manifest_path: str,
         embeds_path: str,
+        dns_embeds_path: Optional[str] = None,
+        vctk_sample_prob: float = 0.4,
         fs: int = 16000,
         length_in_seconds: float = 3.0,
         num_data_per_epoch: int = 10000,
         p_interferer: float = 0.5,
         p_noise_with_interf: float = 0.85,
         p_enroll_drop: float = 0.30,
+        emb_noise_std: float = 0.0,
+        eq_aug_prob: float = 0.0,
+        eq_max_db: float = 8.0,
         snr_range=(-5.0, 15.0),
         sir_range=(-5.0, 10.0),
         enroll_utt_range=(1, 3),
@@ -104,76 +153,129 @@ class DynamicPSETrainDataset(Dataset):
     ):
         self.manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
         self.vctk_dir = Path(self.manifest["vctk_16k_dir"])
-        self.train_spks = list(self.manifest["speakers"]["train"])
-        self.vctk_utts = {s: [u["rel_path"] for u in self.manifest["vctk_utterances"][s]] for s in self.train_spks}
+        self.vctk_spks = list(self.manifest["speakers"]["train"])
+        self.vctk_utts = {s: [u["rel_path"] for u in self.manifest["vctk_utterances"][s]] for s in self.vctk_spks}
         self.train_noises = list(self.manifest["noises"]["train"])
-        self.embeds = _safe_torch_load(embeds_path)
+        self.vctk_embeds = _safe_torch_load(embeds_path)
 
-        # Flat list of (spk, rel_path) for uniform utterance sampling across speakers
-        self.all_train_utts = [(s, rel) for s in self.train_spks for rel in self.vctk_utts[s] if rel in self.embeds]
-        assert len(self.all_train_utts) > 0, "No valid training utterances with embeddings found."
+        # Optional expanded DNS3 read_speech speaker pool (~1,700 extra speakers)
+        self.use_dns_spks = False
+        self.dns_dir = None
+        self.dns_spks = []
+        self.dns_utts = {}
+        self.dns_embeds = {}
+        if dns_embeds_path and "dns_train_speakers" in self.manifest:
+            self.dns_dir = Path(self.manifest["dns_read_dir"])
+            self.dns_embeds = _safe_torch_load(dns_embeds_path)
+            self.dns_spks = list(self.manifest["dns_train_speakers"])
+            self.dns_utts = {
+                s: [u["rel_path"] for u in self.manifest["dns_utterances"][s] if u["rel_path"] in self.dns_embeds]
+                for s in self.dns_spks
+            }
+            self.dns_spks = [s for s in self.dns_spks if len(self.dns_utts[s]) >= 2]
+            self.use_dns_spks = len(self.dns_spks) > 0
+            print(
+                f"[DynamicPSETrainDataset] Multi-speaker pool active: "
+                f"{len(self.vctk_spks)} VCTK + {len(self.dns_spks)} DNS3 = "
+                f"{len(self.vctk_spks) + len(self.dns_spks)} train speakers "
+                f"(vctk_prob={vctk_sample_prob}, eq_prob={eq_aug_prob}, emb_noise={emb_noise_std})"
+            )
 
+        # Keep VCTK flat list for backward-compatible single-corpus mode
+        self.all_vctk_utts = [(s, rel) for s in self.vctk_spks for rel in self.vctk_utts[s] if rel in self.vctk_embeds]
+        assert len(self.all_vctk_utts) > 0, "No valid VCTK training utterances with embeddings found."
+
+        self.vctk_sample_prob = float(vctk_sample_prob)
         self.fs = fs
         self.L = int(round(length_in_seconds * fs))
         self.num_data_per_epoch = int(num_data_per_epoch)
         self.p_interferer = float(p_interferer)
         self.p_noise_with_interf = float(p_noise_with_interf)
         self.p_enroll_drop = float(p_enroll_drop)
+        self.emb_noise_std = float(emb_noise_std)
+        self.eq_aug_prob = float(eq_aug_prob)
+        self.eq_max_db = float(eq_max_db)
         self.snr_range = tuple(snr_range)
         self.sir_range = tuple(sir_range)
         self.enroll_utt_range = tuple(enroll_utt_range)
         self.emb_dim = int(emb_dim)
 
-        self.epoch_indices = list(range(len(self.all_train_utts)))
+        self.epoch_plan = []
         self.sample_data_per_epoch()
 
     def sample_data_per_epoch(self):
-        n = min(len(self.all_train_utts), self.num_data_per_epoch)
-        if n <= len(self.all_train_utts):
-            self.epoch_indices = random.sample(range(len(self.all_train_utts)), n)
+        if not self.use_dns_spks:
+            n = min(len(self.all_vctk_utts), self.num_data_per_epoch)
+            idxs = random.sample(range(len(self.all_vctk_utts)), n)
+            self.epoch_plan = [("vctk", self.all_vctk_utts[i][0], self.all_vctk_utts[i][1]) for i in idxs]
         else:
-            self.epoch_indices = [random.randrange(len(self.all_train_utts)) for _ in range(self.num_data_per_epoch)]
+            # Speaker-balanced sampling across VCTK & DNS3 pools
+            plan = []
+            for _ in range(self.num_data_per_epoch):
+                if random.random() < self.vctk_sample_prob:
+                    s = random.choice(self.vctk_spks)
+                    rel = random.choice(self.vctk_utts[s])
+                    plan.append(("vctk", s, rel))
+                else:
+                    s = random.choice(self.dns_spks)
+                    rel = random.choice(self.dns_utts[s])
+                    plan.append(("dns", s, rel))
+            self.epoch_plan = plan
 
     def __len__(self):
-        return len(self.epoch_indices)
+        return len(self.epoch_plan)
 
-    def _sample_enroll_emb(self, target_spk: str, exclude_rel: str) -> torch.Tensor:
-        pool = [r for r in self.vctk_utts[target_spk] if r != exclude_rel and r in self.embeds]
+    def _sample_enroll_emb(self, src_pool: str, target_spk: str, exclude_rel: str) -> torch.Tensor:
+        utts_map = self.vctk_utts if src_pool == "vctk" else self.dns_utts
+        emb_map = self.vctk_embeds if src_pool == "vctk" else self.dns_embeds
+        pool = [r for r in utts_map[target_spk] if r != exclude_rel and r in emb_map]
         if not pool:
             pool = [exclude_rel]
         k = random.randint(self.enroll_utt_range[0], min(self.enroll_utt_range[1], len(pool)))
         chosen = random.sample(pool, k)
-        emb = torch.stack([self.embeds[r] for r in chosen], dim=0).mean(dim=0)
+        emb = torch.stack([emb_map[r] for r in chosen], dim=0).mean(dim=0)
         emb = torch.nn.functional.normalize(emb, p=2, dim=0)
+        if self.emb_noise_std > 0.0:
+            emb = emb + torch.randn_like(emb) * self.emb_noise_std
+            emb = torch.nn.functional.normalize(emb, p=2, dim=0)
         return emb.to(torch.float32)
 
+    def _sample_interferer_wav(self, exclude_spk: str) -> np.ndarray:
+        # Pick interferer from either VCTK or DNS3 (never same speaker as target)
+        use_dns = self.use_dns_spks and (random.random() >= self.vctk_sample_prob)
+        if use_dns:
+            other_spk = exclude_spk
+            while other_spk == exclude_spk:
+                other_spk = random.choice(self.dns_spks)
+            interf_rel = random.choice(self.dns_utts[other_spk])
+            i_raw = _read_speech_window(self.dns_dir / interf_rel, sr=self.fs)
+        else:
+            other_spk = exclude_spk
+            while other_spk == exclude_spk:
+                other_spk = random.choice(self.vctk_spks)
+            interf_rel = random.choice(self.vctk_utts[other_spk])
+            i_raw = _read_speech_window(self.vctk_dir / interf_rel, sr=self.fs)
+        return _fit_length(_trim_silence(i_raw, sr=self.fs), self.L, loop_if_short=False)
+
     def __getitem__(self, idx):
-        spk, target_rel = self.all_train_utts[self.epoch_indices[idx]]
-        s_raw, _ = sf.read(str(self.vctk_dir / target_rel), dtype="float32")
-        if s_raw.ndim == 2:
-            s_raw = s_raw.mean(axis=1)
+        src_pool, spk, target_rel = self.epoch_plan[idx]
+        base_dir = self.vctk_dir if src_pool == "vctk" else self.dns_dir
+        s_raw = _read_speech_window(base_dir / target_rel, sr=self.fs)
         clean = _fit_length(_trim_silence(s_raw, sr=self.fs), self.L, loop_if_short=False)
         p_clean = _active_power(clean)
 
         has_interf = random.random() < self.p_interferer
         noisy = clean.copy()
 
-        # 1. Optional interfering speaker (always from a DIFFERENT training speaker)
+        # 1. Optional interfering speaker (strictly distinct speaker)
         if has_interf:
-            other_spk = spk
-            while other_spk == spk:
-                other_spk = random.choice(self.train_spks)
-            interf_rel = random.choice(self.vctk_utts[other_spk])
-            i_raw, _ = sf.read(str(self.vctk_dir / interf_rel), dtype="float32")
-            if i_raw.ndim == 2:
-                i_raw = i_raw.mean(axis=1)
-            interf = _fit_length(_trim_silence(i_raw, sr=self.fs), self.L, loop_if_short=False)
+            interf = self._sample_interferer_wav(exclude_spk=spk)
             p_interf = _active_power(interf)
             sir_db = random.uniform(self.sir_range[0], self.sir_range[1])
             interf_scale = np.sqrt(p_clean / (p_interf * (10.0 ** (sir_db / 10.0))))
             noisy = noisy + interf * interf_scale
 
-        # 2. Background DNS3 noise (100% when no interferer, p_noise_with_interf when interferer present)
+        # 2. Background DNS3 noise
         if (not has_interf) or (random.random() < self.p_noise_with_interf):
             noise_path = random.choice(self.train_noises)
             n_raw, _ = sf.read(noise_path, dtype="float32")
@@ -184,6 +286,10 @@ class DynamicPSETrainDataset(Dataset):
             snr_db = random.uniform(self.snr_range[0], self.snr_range[1])
             noise_scale = np.sqrt(p_clean / (p_noise * (10.0 ** (snr_db / 10.0))))
             noisy = noisy + noise * noise_scale
+
+        # 3. Optional synchronized cross-microphone EQ augmentation
+        if self.eq_aug_prob > 0.0 and random.random() < self.eq_aug_prob:
+            noisy, clean = _apply_random_mic_eq(noisy, clean, sr=self.fs, max_db=self.eq_max_db)
 
         # Shared random overall level augmentation + peak protection
         peak = float(max(np.max(np.abs(noisy)), np.max(np.abs(clean)), 1e-6))
@@ -196,7 +302,7 @@ class DynamicPSETrainDataset(Dataset):
         if (not has_interf) and (random.random() < self.p_enroll_drop):
             spk_emb = torch.zeros(self.emb_dim, dtype=torch.float32)
         else:
-            spk_emb = self._sample_enroll_emb(spk, exclude_rel=target_rel)
+            spk_emb = self._sample_enroll_emb(src_pool, spk, exclude_rel=target_rel)
 
         return torch.from_numpy(noisy), torch.from_numpy(clean), spk_emb, self.L
 

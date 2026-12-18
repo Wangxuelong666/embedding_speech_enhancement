@@ -123,7 +123,11 @@ class Trainer:
         self.loss_func = PersonalizedHybridLoss(**loss_cfg).to(self.device)
 
         # Optimizer & Scheduler
-        self.optimizer = torch.optim.Adam(self.model.parameters(), lr=float(cfg.optimizer.lr))
+        wd = float(cfg.optimizer.get("weight_decay", 0.0))
+        if wd > 0.0:
+            self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=float(cfg.optimizer.lr), weight_decay=wd)
+        else:
+            self.optimizer = torch.optim.Adam(self.model.parameters(), lr=float(cfg.optimizer.lr))
         self.scheduler = LinearWarmupCosineAnnealingLR(self.optimizer, **cfg.scheduler.kwargs)
         self.sched_interval = cfg.scheduler.get("update_interval", "step")
 

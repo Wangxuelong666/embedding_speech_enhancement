@@ -1,0 +1,79 @@
+# Matched-Capacity Pure Monaural Baseline: GTCRN_Half (C=24, ~92K) on IDENTICAL 1,810-speaker + EQ pool (no speaker embedding)
+network_config:
+  name: GTCRN_Half
+  n_fft: 512
+  hop_len: 256
+  win_len: 512
+  low_subband: 65
+  high_subband: 64
+  hidden_channels: 24
+  init_with_erb: true
+
+optimizer:
+  lr: 0.001
+  weight_decay: 0.0001
+
+scheduler:
+  kwargs:
+    warmup_steps: 2000
+    decay_until_step: 47000
+    max_lr: 1e-3
+    min_lr: 1e-5
+  update_interval: step
+
+loss:
+  n_fft: 512
+  hop_len: 256
+  win_len: 512
+  compress_factor: 0.3
+  lamda_ri: 30.0
+  lamda_mag: 70.0
+  lamda_sisnr: 1.0
+  lamda_spk: 0.0
+
+train_dataset:
+  type: dynamic_pse
+  manifest_path: /mnt/data/project/wxl_project/pse_data/splits_manifest_multispk.json
+  embeds_path: /mnt/data/project/wxl_project/pse_data/vctk_ecapa_embeds.pt
+  dns_embeds_path: /mnt/data/project/wxl_project/pse_data/dns_read_ecapa_embeds.pt
+  vctk_sample_prob: 0.40
+  fs: 16000
+  length_in_seconds: 3.0
+  num_data_per_epoch: 10000
+  p_interferer: 0.0
+  p_noise_with_interf: 1.0
+  p_enroll_drop: 0.0
+  emb_noise_std: 0.0
+  eq_aug_prob: 0.70
+  eq_max_db: 8.0
+  snr_range: [-5.0, 15.0]
+  sir_range: [-5.0, 10.0]
+  enroll_utt_range: [1, 3]
+
+train_dataloader:
+  batch_size: 32
+  num_workers: 6
+  drop_last: true
+  pin_memory: true
+
+validation_dataset:
+  type: fixed_pse
+  split_dir: /mnt/data/project/wxl_project/pse_data/vctk_dns_pse_v1/val
+  use_enroll: true
+
+validation_dataloader:
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+
+samplerate: 16000
+
+trainer:
+  epochs: 150
+  save_checkpoint_interval: 10
+  save_sample_interval: 25
+  clip_grad_norm_value: 3.0
+  val_n_jobs: 8
+  val_metric_interval: 5
+  exp_path: /mnt/data/project/wxl_project/pse_exps/exp2_baseline_mono_c24_multispk_eq
+  auto_resume: true

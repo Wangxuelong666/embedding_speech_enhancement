@@ -26,8 +26,10 @@ from models import build_model
 from models.gtcrn_half import LearnableFilterBank
 
 MODEL_SPECS = [
-    ("GTCRN_Half (Pure Mono)", "configs/cfg_train_baseline_mono.yaml"),
+    ("GTCRN_Half (Mono C=16)", "configs/cfg_train_baseline_mono.yaml"),
+    ("GTCRN_Half (Mono C=24)", "configs/cfg_train_exp2_mono_c24.yaml"),
     ("pGTCRN_Half (B1 FiLM)", "configs/cfg_train_pgtcrn_b1.yaml"),
+    ("pGTCRN_Half_V2 (Exp #2)", "configs/cfg_train_exp2_pgtcrn_v2.yaml"),
 ]
 
 
