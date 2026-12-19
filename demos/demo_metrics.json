@@ -1,0 +1,413 @@
+{
+  "models": {
+    "mono_c32": {
+      "exp_dir": "exp3_baseline_mono_c32_3dp_noiseonly",
+      "model_name": "GTCRN_Half",
+      "epoch": 185
+    },
+    "exp1_v1": {
+      "exp_dir": "exp1_pgtcrn_half_film",
+      "model_name": "pGTCRN_Half",
+      "epoch": 125
+    },
+    "exp2_v2": {
+      "exp_dir": "exp2_pgtcrn_v2_multispk_spkloss",
+      "model_name": "pGTCRN_Half_V2",
+      "epoch": 135
+    },
+    "exp3_mixed": {
+      "exp_dir": "exp3_pgtcrn_v3_mixed",
+      "model_name": "pGTCRN_Half_V3",
+      "epoch": 195
+    },
+    "exp3_noiseonly": {
+      "exp_dir": "exp3_pgtcrn_v3_noiseonly",
+      "model_name": "pGTCRN_Half_V3",
+      "epoch": 195
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case01_interferer_sir_neg5dB",
+      "title": "强旁人干扰（SIR = -5 dB，旁人比目标响 5 dB）",
+      "dataset": "vctk_dns_pse_v1/test",
+      "utt_id": "test_01944_with_interferer",
+      "duration_sec": 3.0,
+      "metadata": {
+        "utt_id": "test_01944_with_interferer",
+        "condition": "with_interferer",
+        "target_spk": "p257",
+        "target_src": "p257/p257_007_mic2.wav",
+        "interf_spk": "p345",
+        "interf_src": "p345/p345_055_mic2.wav",
+        "noise_src": "pu62PUe8P0o.wav",
+        "snr_db": "15.0",
+        "sir_db": "-5.0",
+        "enroll_srcs": "p257/p257_051_mic2.wav;p257/p257_289_mic2.wav"
+      },
+      "metrics": {
+        "01_noisy_input": {
+          "pesq": 1.0527,
+          "stoi": 0.7435,
+          "sisnr": -3.6228,
+          "sdr": -3.9348,
+          "spk_sim": 0.4204
+        },
+        "02_clean_target": {
+          "pesq": 4.6439,
+          "stoi": 1.0,
+          "sisnr": null,
+          "sdr": null,
+          "spk_sim": 1.0
+        },
+        "04_pure_mono_gtcrn_c32": {
+          "pesq": 1.0578,
+          "stoi": 0.5729,
+          "sisnr": -10.0847,
+          "sdr": -3.7617,
+          "spk_sim": 0.1269
+        },
+        "05_exp1_pgtcrn_v1_enroll": {
+          "pesq": 1.1512,
+          "stoi": 0.6573,
+          "sisnr": -0.9876,
+          "sdr": 1.8633,
+          "spk_sim": 0.4532
+        },
+        "06_exp2_pgtcrn_v2_enroll": {
+          "pesq": 1.2482,
+          "stoi": 0.8507,
+          "sisnr": 3.0889,
+          "sdr": 4.5219,
+          "spk_sim": 0.8064
+        },
+        "07_exp3_v3_mixed_no_enroll": {
+          "pesq": 1.1553,
+          "stoi": 0.393,
+          "sisnr": -11.5319,
+          "sdr": -3.8304,
+          "spk_sim": 0.0932
+        },
+        "08_exp3_v3_mixed_with_enroll": {
+          "pesq": 1.3564,
+          "stoi": 0.8557,
+          "sisnr": 6.8617,
+          "sdr": 7.464,
+          "spk_sim": 0.7903
+        },
+        "09_exp3_v3_noiseonly_with_enroll": {
+          "pesq": 1.1238,
+          "stoi": 0.7415,
+          "sisnr": -3.8524,
+          "sdr": -2.8903,
+          "spk_sim": 0.7428
+        }
+      }
+    },
+    {
+      "case_id": "case02_interferer_sir_0dB",
+      "title": "等响鸡尾酒会双人重叠（SIR = 0 dB）",
+      "dataset": "vctk_dns_pse_v1/test",
+      "utt_id": "test_01149_with_interferer",
+      "duration_sec": 3.0,
+      "metadata": {
+        "utt_id": "test_01149_with_interferer",
+        "condition": "with_interferer",
+        "target_spk": "p341",
+        "target_src": "p341/p341_256_mic2.wav",
+        "interf_spk": "p275",
+        "interf_src": "p275/p275_208_mic2.wav",
+        "noise_src": "D_ydoQdoZfs.wav",
+        "snr_db": "15.0",
+        "sir_db": "0.0",
+        "enroll_srcs": "p341/p341_161_mic2.wav;p341/p341_250_mic2.wav"
+      },
+      "metrics": {
+        "01_noisy_input": {
+          "pesq": 1.2846,
+          "stoi": 0.7824,
+          "sisnr": 2.4631,
+          "sdr": 2.4307,
+          "spk_sim": 0.6735
+        },
+        "02_clean_target": {
+          "pesq": 4.6439,
+          "stoi": 1.0,
+          "sisnr": null,
+          "sdr": null,
+          "spk_sim": 1.0
+        },
+        "04_pure_mono_gtcrn_c32": {
+          "pesq": 1.7998,
+          "stoi": 0.825,
+          "sisnr": 3.314,
+          "sdr": 3.3691,
+          "spk_sim": 0.7478
+        },
+        "05_exp1_pgtcrn_v1_enroll": {
+          "pesq": 2.4596,
+          "stoi": 0.9052,
+          "sisnr": 12.7781,
+          "sdr": 8.8578,
+          "spk_sim": 0.7196
+        },
+        "06_exp2_pgtcrn_v2_enroll": {
+          "pesq": 2.2701,
+          "stoi": 0.9001,
+          "sisnr": 14.5505,
+          "sdr": 8.053,
+          "spk_sim": 0.81
+        },
+        "07_exp3_v3_mixed_no_enroll": {
+          "pesq": 1.702,
+          "stoi": 0.8206,
+          "sisnr": 3.3263,
+          "sdr": 3.4443,
+          "spk_sim": 0.6987
+        },
+        "08_exp3_v3_mixed_with_enroll": {
+          "pesq": 2.5361,
+          "stoi": 0.9158,
+          "sisnr": 17.5766,
+          "sdr": 17.4312,
+          "spk_sim": 0.7858
+        },
+        "09_exp3_v3_noiseonly_with_enroll": {
+          "pesq": 1.8634,
+          "stoi": 0.8345,
+          "sisnr": 3.3343,
+          "sdr": 3.4052,
+          "spk_sim": 0.7843
+        }
+      }
+    },
+    {
+      "case_id": "case03_interferer_noisy_sir_5dB",
+      "title": "强背景噪声 + 旁人谈话混合干扰（SIR = +5 dB, SNR = 0/5 dB）",
+      "dataset": "vctk_dns_pse_v1/test",
+      "utt_id": "test_01772_with_interferer",
+      "duration_sec": 3.0,
+      "metadata": {
+        "utt_id": "test_01772_with_interferer",
+        "condition": "with_interferer",
+        "target_spk": "p257",
+        "target_src": "p257/p257_313_mic2.wav",
+        "interf_spk": "p345",
+        "interf_src": "p345/p345_097_mic2.wav",
+        "noise_src": "NyUhwfVzY0U.wav",
+        "snr_db": "5.0",
+        "sir_db": "5.0",
+        "enroll_srcs": "p257/p257_160_mic2.wav;p257/p257_096_mic2.wav"
+      },
+      "metrics": {
+        "01_noisy_input": {
+          "pesq": 1.0575,
+          "stoi": 0.7733,
+          "sisnr": -3.02,
+          "sdr": -3.0102,
+          "spk_sim": 0.2779
+        },
+        "02_clean_target": {
+          "pesq": 4.6439,
+          "stoi": 1.0,
+          "sisnr": null,
+          "sdr": null,
+          "spk_sim": 1.0
+        },
+        "04_pure_mono_gtcrn_c32": {
+          "pesq": 1.1777,
+          "stoi": 0.8219,
+          "sisnr": 2.5072,
+          "sdr": 3.1557,
+          "spk_sim": 0.1368
+        },
+        "05_exp1_pgtcrn_v1_enroll": {
+          "pesq": 1.3295,
+          "stoi": 0.8475,
+          "sisnr": 11.5137,
+          "sdr": 8.1757,
+          "spk_sim": 0.5155
+        },
+        "06_exp2_pgtcrn_v2_enroll": {
+          "pesq": 1.3059,
+          "stoi": 0.8503,
+          "sisnr": 12.649,
+          "sdr": 7.7975,
+          "spk_sim": 0.5977
+        },
+        "07_exp3_v3_mixed_no_enroll": {
+          "pesq": 1.1523,
+          "stoi": 0.8238,
+          "sisnr": 2.0106,
+          "sdr": 3.0662,
+          "spk_sim": 0.2189
+        },
+        "08_exp3_v3_mixed_with_enroll": {
+          "pesq": 1.4168,
+          "stoi": 0.8459,
+          "sisnr": 13.2143,
+          "sdr": 13.2016,
+          "spk_sim": 0.6175
+        },
+        "09_exp3_v3_noiseonly_with_enroll": {
+          "pesq": 1.1743,
+          "stoi": 0.8239,
+          "sisnr": 2.5778,
+          "sdr": 3.3531,
+          "spk_sim": 0.3204
+        }
+      }
+    },
+    {
+      "case_id": "case04_pure_noise_snr_0dB",
+      "title": "纯强环境噪声无干扰人声（SNR = 0 dB，验证纯噪声个性化净收益）",
+      "dataset": "vctk_dns_pse_v1/test",
+      "utt_id": "test_00216_no_interferer",
+      "duration_sec": 3.0,
+      "metadata": {
+        "utt_id": "test_00216_no_interferer",
+        "condition": "no_interferer",
+        "target_spk": "p257",
+        "target_src": "p257/p257_249_mic2.wav",
+        "interf_spk": "",
+        "interf_src": "",
+        "noise_src": "p1IZdb_OEyg.wav",
+        "snr_db": "0.0",
+        "sir_db": "",
+        "enroll_srcs": "p257/p257_096_mic2.wav;p257/p257_162_mic2.wav"
+      },
+      "metrics": {
+        "01_noisy_input": {
+          "pesq": 1.1083,
+          "stoi": 0.9129,
+          "sisnr": -7.8518,
+          "sdr": -7.9997,
+          "spk_sim": 0.7623
+        },
+        "02_clean_target": {
+          "pesq": 4.6439,
+          "stoi": 1.0,
+          "sisnr": null,
+          "sdr": null,
+          "spk_sim": 1.0
+        },
+        "04_pure_mono_gtcrn_c32": {
+          "pesq": 1.8196,
+          "stoi": 0.9666,
+          "sisnr": 12.1584,
+          "sdr": 12.4144,
+          "spk_sim": 0.7918
+        },
+        "05_exp1_pgtcrn_v1_enroll": {
+          "pesq": 1.6326,
+          "stoi": 0.9421,
+          "sisnr": 10.0844,
+          "sdr": 7.0443,
+          "spk_sim": 0.8105
+        },
+        "06_exp2_pgtcrn_v2_enroll": {
+          "pesq": 1.6803,
+          "stoi": 0.9638,
+          "sisnr": 11.9238,
+          "sdr": 7.3817,
+          "spk_sim": 0.8079
+        },
+        "07_exp3_v3_mixed_no_enroll": {
+          "pesq": 1.7478,
+          "stoi": 0.9696,
+          "sisnr": 12.0407,
+          "sdr": 12.2747,
+          "spk_sim": 0.7865
+        },
+        "08_exp3_v3_mixed_with_enroll": {
+          "pesq": 1.8708,
+          "stoi": 0.968,
+          "sisnr": 12.5313,
+          "sdr": 12.5628,
+          "spk_sim": 0.8382
+        },
+        "09_exp3_v3_noiseonly_with_enroll": {
+          "pesq": 2.0371,
+          "stoi": 0.9665,
+          "sisnr": 12.8227,
+          "sdr": 13.0394,
+          "spk_sim": 0.8439
+        }
+      }
+    },
+    {
+      "case_id": "case05_voicebank_cross_mic",
+      "title": "跨数据集跨麦克风泛化（VoiceBank-DEMAND 未见说话人，mic1）",
+      "dataset": "VoiceBank-DEMAND/16k/test",
+      "utt_id": "p232_063",
+      "duration_sec": 2.26,
+      "metadata": {
+        "filename": "p232_063.wav",
+        "target_spk": "p232",
+        "enroll_files": [
+          "p232_109.wav",
+          "p232_160.wav"
+        ],
+        "noisy_sisnr_db": 5.4503
+      },
+      "metrics": {
+        "01_noisy_input": {
+          "pesq": 1.9298,
+          "stoi": 0.9835,
+          "sisnr": 5.4503,
+          "sdr": 5.4426,
+          "spk_sim": 0.9375
+        },
+        "02_clean_target": {
+          "pesq": 4.6439,
+          "stoi": 1.0,
+          "sisnr": null,
+          "sdr": null,
+          "spk_sim": 1.0
+        },
+        "04_pure_mono_gtcrn_c32": {
+          "pesq": 2.4266,
+          "stoi": 0.9707,
+          "sisnr": 15.4325,
+          "sdr": 15.3645,
+          "spk_sim": 0.8309
+        },
+        "05_exp1_pgtcrn_v1_enroll": {
+          "pesq": 2.2661,
+          "stoi": 0.9373,
+          "sisnr": 11.6495,
+          "sdr": 7.6369,
+          "spk_sim": 0.8374
+        },
+        "06_exp2_pgtcrn_v2_enroll": {
+          "pesq": 2.9379,
+          "stoi": 0.9786,
+          "sisnr": 17.0632,
+          "sdr": 10.5099,
+          "spk_sim": 0.8947
+        },
+        "07_exp3_v3_mixed_no_enroll": {
+          "pesq": 2.9585,
+          "stoi": 0.9857,
+          "sisnr": 15.8338,
+          "sdr": 15.4855,
+          "spk_sim": 0.8949
+        },
+        "08_exp3_v3_mixed_with_enroll": {
+          "pesq": 3.1189,
+          "stoi": 0.9836,
+          "sisnr": 17.145,
+          "sdr": 16.9369,
+          "spk_sim": 0.8893
+        },
+        "09_exp3_v3_noiseonly_with_enroll": {
+          "pesq": 3.1745,
+          "stoi": 0.9884,
+          "sisnr": 17.6152,
+          "sdr": 17.6243,
+          "spk_sim": 0.9077
+        }
+      }
+    }
+  ]
+}
