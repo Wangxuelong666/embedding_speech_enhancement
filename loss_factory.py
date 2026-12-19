@@ -29,6 +29,7 @@ class PersonalizedHybridLoss(nn.Module):
         lamda_ri: float = 30.0,
         lamda_mag: float = 70.0,
         lamda_sisnr: float = 1.0,
+        lamda_snr: float = 0.0,
         lamda_spk: float = 0.0,
         ecapa_ckpt: Optional[str] = None,
     ):
@@ -41,6 +42,7 @@ class PersonalizedHybridLoss(nn.Module):
         self.lamda_ri = float(lamda_ri)
         self.lamda_mag = float(lamda_mag)
         self.lamda_sisnr = float(lamda_sisnr)
+        self.lamda_snr = float(lamda_snr)
         self.lamda_spk = float(lamda_spk)
         self.register_buffer("window", torch.hann_window(win_len), persistent=False)
 
@@ -59,6 +61,12 @@ class PersonalizedHybridLoss(nn.Module):
         # Match SEtrain scaling (-2 * log10 = -0.2 * SI-SNR_dB)
         ratio = torch.norm(proj, dim=-1) / (torch.norm(noise, dim=-1) + 1e-8)
         return (-2.0 * torch.log10(ratio + 1e-8)).mean()
+
+    def _snr_loss(self, y_pred: torch.Tensor, y_true: torch.Tensor) -> torch.Tensor:
+        # Scale-preserving SNR loss preventing global gain drift (closes SDR vs SI-SNR gap)
+        sig_norm = torch.norm(y_true, dim=-1)
+        err_norm = torch.norm(y_pred - y_true, dim=-1) + 1e-8
+        return (-2.0 * torch.log10((sig_norm / err_norm) + 1e-8)).mean()
 
     def forward(self, y_pred: torch.Tensor, y_true: torch.Tensor, return_dict: bool = False):
         assert y_pred.shape == y_true.shape, f"Shape mismatch: {y_pred.shape} vs {y_true.shape}"
@@ -83,6 +91,12 @@ class PersonalizedHybridLoss(nn.Module):
         sisnr_loss = self._sisnr_loss(y_pred, y_true)
         total = self.lamda_ri * ri_loss + self.lamda_mag * mag_loss + self.lamda_sisnr * sisnr_loss
 
+        snr_loss_val = 0.0
+        if self.lamda_snr > 0.0:
+            snr_loss = self._snr_loss(y_pred, y_true)
+            total = total + self.lamda_snr * snr_loss
+            snr_loss_val = float(snr_loss.detach())
+
         spk_loss_val = 0.0
         if self.spk_encoder is not None and self.lamda_spk > 0.0:
             emb_pred = self.spk_encoder(y_pred, l2_norm=True, differentiable=True)
@@ -97,6 +111,7 @@ class PersonalizedHybridLoss(nn.Module):
                 "ri": float(ri_loss.detach()),
                 "mag": float(mag_loss.detach()),
                 "sisnr": float(sisnr_loss.detach()),
+                "snr": snr_loss_val,
                 "spk": spk_loss_val,
                 "total": float(total.detach()),
             }

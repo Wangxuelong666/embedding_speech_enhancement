@@ -1,0 +1,9 @@
+{
+  "n_test_speakers": 10,
+  "same_spk_cos_mean": 0.6682,
+  "same_spk_cos_std": 0.0988,
+  "diff_spk_cos_mean": 0.0897,
+  "diff_spk_cos_std": 0.1103,
+  "eer_percent": 0.925,
+  "eer_threshold": 0.386
+}

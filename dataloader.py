@@ -143,6 +143,7 @@ class DynamicPSETrainDataset(Dataset):
         p_interferer: float = 0.5,
         p_noise_with_interf: float = 0.85,
         p_enroll_drop: float = 0.30,
+        p_clean_identity: float = 0.0,
         emb_noise_std: float = 0.0,
         eq_aug_prob: float = 0.0,
         eq_max_db: float = 8.0,
@@ -192,6 +193,7 @@ class DynamicPSETrainDataset(Dataset):
         self.p_interferer = float(p_interferer)
         self.p_noise_with_interf = float(p_noise_with_interf)
         self.p_enroll_drop = float(p_enroll_drop)
+        self.p_clean_identity = float(p_clean_identity)
         self.emb_noise_std = float(emb_noise_std)
         self.eq_aug_prob = float(eq_aug_prob)
         self.eq_max_db = float(eq_max_db)
@@ -275,8 +277,9 @@ class DynamicPSETrainDataset(Dataset):
             interf_scale = np.sqrt(p_clean / (p_interf * (10.0 ** (sir_db / 10.0))))
             noisy = noisy + interf * interf_scale
 
-        # 2. Background DNS3 noise
-        if (not has_interf) or (random.random() < self.p_noise_with_interf):
+        # 2. Background DNS3 noise (with optional near-clean identity preservation samples)
+        is_clean_id = (not has_interf) and (self.p_clean_identity > 0.0) and (random.random() < self.p_clean_identity)
+        if (not is_clean_id) and ((not has_interf) or (random.random() < self.p_noise_with_interf)):
             noise_path = random.choice(self.train_noises)
             n_raw, _ = sf.read(noise_path, dtype="float32")
             if n_raw.ndim == 2:

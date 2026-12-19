@@ -2,11 +2,13 @@ from .ecapa_tdnn import ECAPA_TDNN, PretrainedSpeakerEncoder
 from .gtcrn_half import GTCRN_Half
 from .pgtcrn_half import pGTCRN_Half
 from .pgtcrn_half_v2 import pGTCRN_Half_V2
+from .pgtcrn_half_v3 import pGTCRN_Half_V3
 
 MODEL_REGISTRY = {
     "GTCRN_Half": GTCRN_Half,
     "pGTCRN_Half": pGTCRN_Half,
     "pGTCRN_Half_V2": pGTCRN_Half_V2,
+    "pGTCRN_Half_V3": pGTCRN_Half_V3,
 }
 
 
@@ -22,5 +24,6 @@ __all__ = [
     "GTCRN_Half",
     "pGTCRN_Half",
     "pGTCRN_Half_V2",
+    "pGTCRN_Half_V3",
     "build_model",
 ]

@@ -26,12 +26,18 @@ ESEtrain/
 ├── models/
 │   ├── __init__.py
 │   ├── ecapa_tdnn.py          # ECAPA-TDNN (C=1024, 192-d) + PretrainedSpeakerEncoder wrapper
-│   ├── gtcrn_half.py          # Pure monaural GTCRN_Half baseline (~43.2K, strictly causal)
-│   └── pgtcrn_half.py         # Personalized pGTCRN_Half (Factorized Channel-Freq FiLM, strictly causal)
+│   ├── gtcrn_half.py          # Pure monaural GTCRN_Half baseline (supports C=16/24/32, num_dpgrnn=2/3)
+│   ├── pgtcrn_half.py         # Exp #1: Personalized pGTCRN_Half (Factorized Channel-Freq FiLM)
+│   ├── pgtcrn_half_v2.py      # Exp #2: pGTCRN_Half_V2 (C=24 + Causal T-F Speaker Cross-Gate, 92.1K)
+│   └── pgtcrn_half_v3.py      # Exp #3: pGTCRN_Half_V3 (C=32 + Early FiLM + 3xDPGRNN + 2x4-Head Cross-Gate)
 ├── prepare_datasets/
 │   ├── prepare_vctk_16k.py            # 48k FLAC -> 16k WAV + zero-leakage speaker/noise splits
+│   ├── add_dns_speakers.py            # Exp #2+: Expand train pool with 1,722 DNS3 read_speech speakers
 │   ├── precompute_ecapa_embeddings.py # Precompute 192-d ECAPA embeddings + unseen-speaker EER audit
 │   └── build_fixed_eval_sets.py       # Deterministic Val & Test sets (no_interferer + with_interferer)
+├── docs/
+│   ├── ESEtrain_个性化单耳增强演进与实验报告.md  # Full technical guide & Exp #1/#2 results
+│   └── results/                       # Archived structured evaluation JSONs
 ├── dataloader.py              # DynamicPSETrainDataset, FixedPSEEvalDataset, VoiceBankPSETestDataset
 ├── loss_factory.py            # PersonalizedHybridLoss (Compressed RI/Mag + SI-SNR + optional ECAPA cosine)
 ├── metrics.py                 # Wideband PESQ, STOI, SI-SNR, SDR

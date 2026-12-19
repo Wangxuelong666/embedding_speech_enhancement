@@ -290,7 +290,7 @@ class Mask(nn.Module):
 
 
 class GTCRN_Half(nn.Module):
-    """Pure monaural GTCRN_Half baseline (~43.2K params, strictly causal)."""
+    """Pure monaural GTCRN_Half baseline (strictly causal; supports C=16/24/32 and 2 or 3 DPGRNNs)."""
 
     def __init__(
         self,
@@ -300,12 +300,14 @@ class GTCRN_Half(nn.Module):
         low_subband: int = 65,
         high_subband: int = 64,
         hidden_channels: int = 16,
+        num_dpgrnn: int = 2,
         init_with_erb: bool = True,
     ):
         super().__init__()
         self.n_fft = n_fft
         self.hop_len = hop_len
         self.win_len = win_len
+        self.num_dpgrnn = int(num_dpgrnn)
         self.register_buffer("window", torch.hann_window(win_len), persistent=False)
 
         self.erb = LearnableFilterBank(low_subband, high_subband, nfft=n_fft, init_with_erb=init_with_erb)
@@ -316,6 +318,7 @@ class GTCRN_Half(nn.Module):
         width = ((f_trans + 1) // 2 + 1) // 2  # 129 -> 65 -> 33
         self.dpgrnn1 = DPGRNN(hidden_channels, width, hidden_channels)
         self.dpgrnn2 = DPGRNN(hidden_channels, width, hidden_channels)
+        self.dpgrnn3 = DPGRNN(hidden_channels, width, hidden_channels) if self.num_dpgrnn >= 3 else None
         self.decoder = HalfDecoder(in_channels=hidden_channels, out_channels=2)
         self.mask = Mask()
 
@@ -346,6 +349,8 @@ class GTCRN_Half(nn.Module):
         feat, en_outs = self.encoder(feat)
         feat = self.dpgrnn1(feat)
         feat = self.dpgrnn2(feat)
+        if self.dpgrnn3 is not None:
+            feat = self.dpgrnn3(feat)
         m = self.erb.bs(self.decoder(feat, en_outs))
 
         spec_enh = self.mask(m, spec_2tf).permute(0, 3, 2, 1).contiguous()

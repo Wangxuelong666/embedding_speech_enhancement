@@ -28,8 +28,10 @@ from models.gtcrn_half import LearnableFilterBank
 MODEL_SPECS = [
     ("GTCRN_Half (Mono C=16)", "configs/cfg_train_baseline_mono.yaml"),
     ("GTCRN_Half (Mono C=24)", "configs/cfg_train_exp2_mono_c24.yaml"),
-    ("pGTCRN_Half (B1 FiLM)", "configs/cfg_train_pgtcrn_b1.yaml"),
+    ("GTCRN_Half (Mono C=32 3DP)", "configs/cfg_train_exp3_mono_c32_noiseonly.yaml"),
+    ("pGTCRN_Half (Exp #1)", "configs/cfg_train_pgtcrn_b1.yaml"),
     ("pGTCRN_Half_V2 (Exp #2)", "configs/cfg_train_exp2_pgtcrn_v2.yaml"),
+    ("pGTCRN_Half_V3 (Exp #3)", "configs/cfg_train_exp3_pgtcrn_v3.yaml"),
 ]
 
 

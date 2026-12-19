@@ -1,0 +1,2546 @@
+{
+  "Exp #1 pGTCRN_Half (B1, 88spk)": {
+    "exp_dir": "exp1_pgtcrn_half_film",
+    "done": true,
+    "epochs_logged": 150,
+    "best_ckpt_epoch": 125,
+    "best_ckpt_score": 1.6076572016477584,
+    "curve": [
+      {
+        "ep": 1,
+        "tr_loss": "20.000313",
+        "val_loss": "11.158615",
+        "pesq": "1.211791",
+        "stoi": "0.611149",
+        "sisnr": "-6.634722",
+        "noInt_pesq": "1.252607",
+        "noInt_sisnr": "-4.884921",
+        "wiInt_pesq": "1.170975",
+        "wiInt_sisnr": "-8.384522"
+      },
+      {
+        "ep": 25,
+        "tr_loss": "3.97324",
+        "val_loss": "3.272047",
+        "pesq": "1.51721",
+        "stoi": "0.747669",
+        "sisnr": "5.59983",
+        "noInt_pesq": "1.724193",
+        "noInt_sisnr": "8.597132",
+        "wiInt_pesq": "1.310228",
+        "wiInt_sisnr": "2.602528"
+      },
+      {
+        "ep": 50,
+        "tr_loss": "3.650736",
+        "val_loss": "3.103272",
+        "pesq": "1.555341",
+        "stoi": "0.752565",
+        "sisnr": "6.034586",
+        "noInt_pesq": "1.779168",
+        "noInt_sisnr": "9.170719",
+        "wiInt_pesq": "1.331514",
+        "wiInt_sisnr": "2.898452"
+      },
+      {
+        "ep": 75,
+        "tr_loss": "3.508983",
+        "val_loss": "3.371903",
+        "pesq": "1.533363",
+        "stoi": "0.730277",
+        "sisnr": "4.641773",
+        "noInt_pesq": "1.734551",
+        "noInt_sisnr": "7.35839",
+        "wiInt_pesq": "1.332175",
+        "wiInt_sisnr": "1.925157"
+      },
+      {
+        "ep": 100,
+        "tr_loss": "3.384708",
+        "val_loss": "3.024898",
+        "pesq": "1.606792",
+        "stoi": "0.755145",
+        "sisnr": "6.078491",
+        "noInt_pesq": "1.847286",
+        "noInt_sisnr": "9.181638",
+        "wiInt_pesq": "1.366297",
+        "wiInt_sisnr": "2.975344"
+      },
+      {
+        "ep": 120,
+        "tr_loss": "3.336428",
+        "val_loss": "3.115879",
+        "pesq": "1.58979",
+        "stoi": "0.747299",
+        "sisnr": "5.635608",
+        "noInt_pesq": "1.817608",
+        "noInt_sisnr": "8.574862",
+        "wiInt_pesq": "1.361972",
+        "wiInt_sisnr": "2.696355"
+      },
+      {
+        "ep": 130,
+        "tr_loss": "3.355327",
+        "val_loss": "3.092327",
+        "pesq": "1.586966",
+        "stoi": "0.7496",
+        "sisnr": "5.694669",
+        "noInt_pesq": "1.817301",
+        "noInt_sisnr": "8.677117",
+        "wiInt_pesq": "1.356631",
+        "wiInt_sisnr": "2.712221"
+      },
+      {
+        "ep": 140,
+        "tr_loss": "3.299189",
+        "val_loss": "3.127097",
+        "pesq": "1.590595",
+        "stoi": "0.746556",
+        "sisnr": "5.535092",
+        "noInt_pesq": "1.815889",
+        "noInt_sisnr": "8.444595",
+        "wiInt_pesq": "1.365301",
+        "wiInt_sisnr": "2.625588"
+      },
+      {
+        "ep": 145,
+        "tr_loss": "3.336977",
+        "val_loss": "3.107047",
+        "pesq": "1.594789",
+        "stoi": "0.747526",
+        "sisnr": "5.572773",
+        "noInt_pesq": "1.822946",
+        "noInt_sisnr": "8.483831",
+        "wiInt_pesq": "1.366632",
+        "wiInt_sisnr": "2.661716"
+      },
+      {
+        "ep": 150,
+        "tr_loss": "3.343532",
+        "val_loss": "3.07502",
+        "pesq": "1.59351",
+        "stoi": "0.75045",
+        "sisnr": "5.710401",
+        "noInt_pesq": "1.82516",
+        "noInt_sisnr": "8.679281",
+        "wiInt_pesq": "1.361861",
+        "wiInt_sisnr": "2.741521"
+      }
+    ],
+    "report": {
+      "exp_dir": "/mnt/data/project/wxl_project/pse_exps/exp1_pgtcrn_half_film",
+      "model_name": "pGTCRN_Half",
+      "ckpt_epoch": 125,
+      "params": 121684,
+      "vctk_dns_pse_test": {
+        "noisy": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.2212,
+            "stoi": 0.7114,
+            "sisnr": -1.5824,
+            "sdr": -1.5937,
+            "spk_sim": 0.5488
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.2942,
+              "stoi": 0.7559,
+              "sisnr": 0.4153,
+              "sdr": 0.405,
+              "spk_sim": 0.6667
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.1482,
+              "stoi": 0.6669,
+              "sisnr": -3.5802,
+              "sdr": -3.5925,
+              "spk_sim": 0.4308
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.1217,
+              "stoi": 0.5919,
+              "sisnr": -9.7497,
+              "sdr": -9.7762,
+              "spk_sim": 0.3615
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.1165,
+              "stoi": 0.6633,
+              "sisnr": -5.5312,
+              "sdr": -5.5341,
+              "spk_sim": 0.4767
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.1802,
+              "stoi": 0.7202,
+              "sisnr": -1.2215,
+              "sdr": -1.2252,
+              "spk_sim": 0.5785
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.2762,
+              "stoi": 0.7716,
+              "sisnr": 2.6697,
+              "sdr": 2.6472,
+              "spk_sim": 0.6492
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.4115,
+              "stoi": 0.8102,
+              "sisnr": 5.9206,
+              "sdr": 5.9198,
+              "spk_sim": 0.6779
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1052,
+              "stoi": 0.5952,
+              "sisnr": -7.3527,
+              "sdr": -7.3502,
+              "spk_sim": 0.2552
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.119,
+              "stoi": 0.6444,
+              "sisnr": -4.3451,
+              "sdr": -4.3441,
+              "spk_sim": 0.3569
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.154,
+              "stoi": 0.6912,
+              "sisnr": -1.99,
+              "sdr": -2.0213,
+              "spk_sim": 0.5076
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.2148,
+              "stoi": 0.7369,
+              "sisnr": -0.633,
+              "sdr": -0.6541,
+              "spk_sim": 0.6036
+            }
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.5451,
+            "stoi": 0.7488,
+            "sisnr": 5.2742,
+            "sdr": 5.1625,
+            "spk_sim": 0.5246
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.7657,
+              "stoi": 0.7981,
+              "sisnr": 8.4576,
+              "sdr": 6.631,
+              "spk_sim": 0.5962
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.3245,
+              "stoi": 0.6994,
+              "sisnr": 2.0908,
+              "sdr": 3.694,
+              "spk_sim": 0.453
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.259,
+              "stoi": 0.6416,
+              "sisnr": 0.2136,
+              "sdr": 2.8242,
+              "spk_sim": 0.3505
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.3818,
+              "stoi": 0.7199,
+              "sisnr": 3.7147,
+              "sdr": 4.4015,
+              "spk_sim": 0.4501
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.547,
+              "stoi": 0.7631,
+              "sisnr": 6.1147,
+              "sdr": 5.5807,
+              "spk_sim": 0.5365
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.6868,
+              "stoi": 0.8026,
+              "sisnr": 7.6594,
+              "sdr": 6.2895,
+              "spk_sim": 0.6133
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.851,
+              "stoi": 0.8165,
+              "sisnr": 8.6687,
+              "sdr": 6.7166,
+              "spk_sim": 0.6726
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1825,
+              "stoi": 0.6219,
+              "sisnr": -3.0939,
+              "sdr": 0.977,
+              "spk_sim": 0.3785
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.2497,
+              "stoi": 0.6758,
+              "sisnr": 0.577,
+              "sdr": 3.0854,
+              "spk_sim": 0.4152
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.3547,
+              "stoi": 0.7276,
+              "sisnr": 4.2475,
+              "sdr": 4.7543,
+              "spk_sim": 0.4766
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.5113,
+              "stoi": 0.7723,
+              "sisnr": 6.6324,
+              "sdr": 5.9594,
+              "spk_sim": 0.5418
+            }
+          }
+        },
+        "no_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.5013,
+            "stoi": 0.7414,
+            "sisnr": 4.7524,
+            "sdr": 5.3354,
+            "spk_sim": 0.4961
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.7535,
+              "stoi": 0.8056,
+              "sisnr": 9.345,
+              "sdr": 8.1869,
+              "spk_sim": 0.6095
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.249,
+              "stoi": 0.6773,
+              "sisnr": 0.1598,
+              "sdr": 2.4838,
+              "spk_sim": 0.3828
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.229,
+              "stoi": 0.6322,
+              "sisnr": -0.715,
+              "sdr": 2.4953,
+              "spk_sim": 0.3298
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.3406,
+              "stoi": 0.7102,
+              "sisnr": 2.9812,
+              "sdr": 4.289,
+              "spk_sim": 0.4234
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.5006,
+              "stoi": 0.7549,
+              "sisnr": 5.4784,
+              "sdr": 5.6778,
+              "spk_sim": 0.5099
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.6177,
+              "stoi": 0.795,
+              "sisnr": 7.2183,
+              "sdr": 6.7112,
+              "spk_sim": 0.583
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.8184,
+              "stoi": 0.8149,
+              "sisnr": 8.7992,
+              "sdr": 7.5037,
+              "spk_sim": 0.6345
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1294,
+              "stoi": 0.5808,
+              "sisnr": -6.7466,
+              "sdr": -2.9655,
+              "spk_sim": 0.2494
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.1717,
+              "stoi": 0.6447,
+              "sisnr": -2.0064,
+              "sdr": 1.3141,
+              "spk_sim": 0.3242
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.2723,
+              "stoi": 0.7136,
+              "sisnr": 2.9741,
+              "sdr": 4.7688,
+              "spk_sim": 0.4303
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.4229,
+              "stoi": 0.7702,
+              "sisnr": 6.4183,
+              "sdr": 6.8179,
+              "spk_sim": 0.5273
+            }
+          }
+        }
+      },
+      "voicebank_demand_test": {
+        "noisy": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.9799,
+            "stoi": 0.9211,
+            "sisnr": 8.4469,
+            "sdr": 8.4474,
+            "spk_sim": 0.9074
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.8907,
+            "stoi": 0.8538,
+            "sisnr": 9.5262,
+            "sdr": 6.1743,
+            "spk_sim": 0.7614
+          }
+        },
+        "no_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 2.0885,
+            "stoi": 0.8932,
+            "sisnr": 14.9955,
+            "sdr": 11.3879,
+            "spk_sim": 0.8044
+          }
+        }
+      }
+    }
+  },
+  "Exp #1 Mono Mixed (C=16, 88spk)": {
+    "exp_dir": "baseline_mono_gtcrn_half",
+    "done": true,
+    "epochs_logged": 150,
+    "best_ckpt_epoch": 140,
+    "best_ckpt_score": 1.5757477882504463,
+    "curve": [
+      {
+        "ep": 1,
+        "tr_loss": "17.706111",
+        "val_loss": "11.181223",
+        "pesq": "1.162384",
+        "stoi": "0.609404",
+        "sisnr": "-13.137173",
+        "noInt_pesq": "1.185397",
+        "noInt_sisnr": "-11.908785",
+        "wiInt_pesq": "1.139347",
+        "wiInt_sisnr": "-14.36556"
+      },
+      {
+        "ep": 25,
+        "tr_loss": "4.471632",
+        "val_loss": "3.697228",
+        "pesq": "1.473942",
+        "stoi": "0.729719",
+        "sisnr": "4.512254",
+        "noInt_pesq": "1.693931",
+        "noInt_sisnr": "8.499162",
+        "wiInt_pesq": "1.253954",
+        "wiInt_sisnr": "0.525347"
+      },
+      {
+        "ep": 50,
+        "tr_loss": "4.275215",
+        "val_loss": "3.597735",
+        "pesq": "1.505351",
+        "stoi": "0.744134",
+        "sisnr": "4.979608",
+        "noInt_pesq": "1.747833",
+        "noInt_sisnr": "9.234563",
+        "wiInt_pesq": "1.262869",
+        "wiInt_sisnr": "0.724653"
+      },
+      {
+        "ep": 75,
+        "tr_loss": "4.175707",
+        "val_loss": "3.462764",
+        "pesq": "1.557892",
+        "stoi": "0.746099",
+        "sisnr": "5.156511",
+        "noInt_pesq": "1.836116",
+        "noInt_sisnr": "9.587355",
+        "wiInt_pesq": "1.279668",
+        "wiInt_sisnr": "0.725666"
+      },
+      {
+        "ep": 100,
+        "tr_loss": "4.120733",
+        "val_loss": "3.404881",
+        "pesq": "1.566154",
+        "stoi": "0.750075",
+        "sisnr": "5.416679",
+        "noInt_pesq": "1.850723",
+        "noInt_sisnr": "9.954663",
+        "wiInt_pesq": "1.281584",
+        "wiInt_sisnr": "0.878695"
+      },
+      {
+        "ep": 120,
+        "tr_loss": "4.061322",
+        "val_loss": "3.398079",
+        "pesq": "1.55768",
+        "stoi": "0.746766",
+        "sisnr": "5.334283",
+        "noInt_pesq": "1.83683",
+        "noInt_sisnr": "9.828558",
+        "wiInt_pesq": "1.278531",
+        "wiInt_sisnr": "0.840008"
+      },
+      {
+        "ep": 130,
+        "tr_loss": "4.087873",
+        "val_loss": "3.399201",
+        "pesq": "1.568051",
+        "stoi": "0.745348",
+        "sisnr": "5.315933",
+        "noInt_pesq": "1.853064",
+        "noInt_sisnr": "9.822771",
+        "wiInt_pesq": "1.283037",
+        "wiInt_sisnr": "0.809096"
+      },
+      {
+        "ep": 140,
+        "tr_loss": "4.05906",
+        "val_loss": "3.387805",
+        "pesq": "1.575748",
+        "stoi": "0.746833",
+        "sisnr": "5.349469",
+        "noInt_pesq": "1.865718",
+        "noInt_sisnr": "9.877395",
+        "wiInt_pesq": "1.285778",
+        "wiInt_sisnr": "0.821543"
+      },
+      {
+        "ep": 145,
+        "tr_loss": "4.042863",
+        "val_loss": "3.385243",
+        "pesq": "1.567483",
+        "stoi": "0.747069",
+        "sisnr": "5.340211",
+        "noInt_pesq": "1.853108",
+        "noInt_sisnr": "9.856032",
+        "wiInt_pesq": "1.281858",
+        "wiInt_sisnr": "0.824391"
+      },
+      {
+        "ep": 150,
+        "tr_loss": "4.03903",
+        "val_loss": "3.377806",
+        "pesq": "1.565874",
+        "stoi": "0.749051",
+        "sisnr": "5.381765",
+        "noInt_pesq": "1.849947",
+        "noInt_sisnr": "9.913136",
+        "wiInt_pesq": "1.281801",
+        "wiInt_sisnr": "0.850395"
+      }
+    ],
+    "report": {
+      "exp_dir": "/mnt/data/project/wxl_project/pse_exps/baseline_mono_gtcrn_half",
+      "model_name": "GTCRN_Half",
+      "ckpt_epoch": 140,
+      "params": 43232,
+      "vctk_dns_pse_test": {
+        "noisy": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.2212,
+            "stoi": 0.7114,
+            "sisnr": -1.5824,
+            "sdr": -1.5937,
+            "spk_sim": 0.5488
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.2942,
+              "stoi": 0.7559,
+              "sisnr": 0.4153,
+              "sdr": 0.405,
+              "spk_sim": 0.6667
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.1482,
+              "stoi": 0.6669,
+              "sisnr": -3.5802,
+              "sdr": -3.5925,
+              "spk_sim": 0.4308
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.1217,
+              "stoi": 0.5919,
+              "sisnr": -9.7497,
+              "sdr": -9.7762,
+              "spk_sim": 0.3615
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.1165,
+              "stoi": 0.6633,
+              "sisnr": -5.5312,
+              "sdr": -5.5341,
+              "spk_sim": 0.4767
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.1802,
+              "stoi": 0.7202,
+              "sisnr": -1.2215,
+              "sdr": -1.2252,
+              "spk_sim": 0.5785
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.2762,
+              "stoi": 0.7716,
+              "sisnr": 2.6697,
+              "sdr": 2.6472,
+              "spk_sim": 0.6492
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.4115,
+              "stoi": 0.8102,
+              "sisnr": 5.9206,
+              "sdr": 5.9198,
+              "spk_sim": 0.6779
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1052,
+              "stoi": 0.5952,
+              "sisnr": -7.3527,
+              "sdr": -7.3502,
+              "spk_sim": 0.2552
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.119,
+              "stoi": 0.6444,
+              "sisnr": -4.3451,
+              "sdr": -4.3441,
+              "spk_sim": 0.3569
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.154,
+              "stoi": 0.6912,
+              "sisnr": -1.99,
+              "sdr": -2.0213,
+              "spk_sim": 0.5076
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.2148,
+              "stoi": 0.7369,
+              "sisnr": -0.633,
+              "sdr": -0.6541,
+              "spk_sim": 0.6036
+            }
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.5542,
+            "stoi": 0.7425,
+            "sisnr": 4.8482,
+            "sdr": 3.7723,
+            "spk_sim": 0.4945
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.8288,
+              "stoi": 0.8067,
+              "sisnr": 9.522,
+              "sdr": 5.2148,
+              "spk_sim": 0.6068
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.2797,
+              "stoi": 0.6784,
+              "sisnr": 0.1745,
+              "sdr": 2.3298,
+              "spk_sim": 0.3823
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.2589,
+              "stoi": 0.6294,
+              "sisnr": -0.5136,
+              "sdr": 2.241,
+              "spk_sim": 0.3203
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.3753,
+              "stoi": 0.7106,
+              "sisnr": 3.1359,
+              "sdr": 3.3915,
+              "spk_sim": 0.4183
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.5468,
+              "stoi": 0.7567,
+              "sisnr": 5.5553,
+              "sdr": 4.1117,
+              "spk_sim": 0.5108
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.6983,
+              "stoi": 0.7988,
+              "sisnr": 7.2837,
+              "sdr": 4.4501,
+              "spk_sim": 0.5826
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.8918,
+              "stoi": 0.8171,
+              "sisnr": 8.7798,
+              "sdr": 4.6671,
+              "spk_sim": 0.6407
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1486,
+              "stoi": 0.5673,
+              "sisnr": -7.432,
+              "sdr": -0.7801,
+              "spk_sim": 0.2397
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.1834,
+              "stoi": 0.6488,
+              "sisnr": -1.9575,
+              "sdr": 2.08,
+              "spk_sim": 0.3163
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.3028,
+              "stoi": 0.723,
+              "sisnr": 3.32,
+              "sdr": 3.5734,
+              "spk_sim": 0.4382
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.4839,
+              "stoi": 0.7744,
+              "sisnr": 6.7675,
+              "sdr": 4.446,
+              "spk_sim": 0.535
+            }
+          }
+        }
+      },
+      "voicebank_demand_test": {
+        "noisy": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.9799,
+            "stoi": 0.9211,
+            "sisnr": 8.4469,
+            "sdr": 8.4474,
+            "spk_sim": 0.9074
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.829,
+            "stoi": 0.878,
+            "sisnr": 14.4998,
+            "sdr": 7.0328,
+            "spk_sim": 0.7374
+          }
+        }
+      }
+    }
+  },
+  "Exp #1 Mono NoiseOnly (C=16, 88spk)": {
+    "exp_dir": "baseline_mono_gtcrn_noiseonly",
+    "done": true,
+    "epochs_logged": 150,
+    "best_ckpt_epoch": 120,
+    "best_ckpt_score": 1.588038020518018,
+    "curve": [
+      {
+        "ep": 1,
+        "tr_loss": "17.805809",
+        "val_loss": "11.101543",
+        "pesq": "1.164926",
+        "stoi": "0.607839",
+        "sisnr": "-13.347127",
+        "noInt_pesq": "1.18577",
+        "noInt_sisnr": "-12.03455",
+        "wiInt_pesq": "1.144082",
+        "wiInt_sisnr": "-14.659704"
+      },
+      {
+        "ep": 25,
+        "tr_loss": "3.132001",
+        "val_loss": "3.839215",
+        "pesq": "1.483341",
+        "stoi": "0.724948",
+        "sisnr": "4.5005",
+        "noInt_pesq": "1.720964",
+        "noInt_sisnr": "8.609781",
+        "wiInt_pesq": "1.245718",
+        "wiInt_sisnr": "0.39122"
+      },
+      {
+        "ep": 50,
+        "tr_loss": "2.744296",
+        "val_loss": "3.767685",
+        "pesq": "1.541435",
+        "stoi": "0.745139",
+        "sisnr": "5.451405",
+        "noInt_pesq": "1.817343",
+        "noInt_sisnr": "10.050842",
+        "wiInt_pesq": "1.265527",
+        "wiInt_sisnr": "0.851969"
+      },
+      {
+        "ep": 75,
+        "tr_loss": "2.64",
+        "val_loss": "3.73638",
+        "pesq": "1.552275",
+        "stoi": "0.745798",
+        "sisnr": "5.491978",
+        "noInt_pesq": "1.839322",
+        "noInt_sisnr": "10.201883",
+        "wiInt_pesq": "1.265229",
+        "wiInt_sisnr": "0.782074"
+      },
+      {
+        "ep": 100,
+        "tr_loss": "2.59194",
+        "val_loss": "3.609172",
+        "pesq": "1.578343",
+        "stoi": "0.746299",
+        "sisnr": "5.567382",
+        "noInt_pesq": "1.881219",
+        "noInt_sisnr": "10.334059",
+        "wiInt_pesq": "1.275467",
+        "wiInt_sisnr": "0.800704"
+      },
+      {
+        "ep": 120,
+        "tr_loss": "2.530237",
+        "val_loss": "3.611585",
+        "pesq": "1.588038",
+        "stoi": "0.747472",
+        "sisnr": "5.651002",
+        "noInt_pesq": "1.898226",
+        "noInt_sisnr": "10.412875",
+        "wiInt_pesq": "1.27754",
+        "wiInt_sisnr": "0.889129"
+      },
+      {
+        "ep": 130,
+        "tr_loss": "2.500052",
+        "val_loss": "3.627213",
+        "pesq": "1.582884",
+        "stoi": "0.746436",
+        "sisnr": "5.619396",
+        "noInt_pesq": "1.89135",
+        "noInt_sisnr": "10.410386",
+        "wiInt_pesq": "1.274418",
+        "wiInt_sisnr": "0.828406"
+      },
+      {
+        "ep": 140,
+        "tr_loss": "2.521876",
+        "val_loss": "3.625289",
+        "pesq": "1.58408",
+        "stoi": "0.747607",
+        "sisnr": "5.666805",
+        "noInt_pesq": "1.893137",
+        "noInt_sisnr": "10.475541",
+        "wiInt_pesq": "1.275022",
+        "wiInt_sisnr": "0.858069"
+      },
+      {
+        "ep": 145,
+        "tr_loss": "2.472144",
+        "val_loss": "3.607301",
+        "pesq": "1.584317",
+        "stoi": "0.747829",
+        "sisnr": "5.672782",
+        "noInt_pesq": "1.894173",
+        "noInt_sisnr": "10.47073",
+        "wiInt_pesq": "1.27446",
+        "wiInt_sisnr": "0.874834"
+      },
+      {
+        "ep": 150,
+        "tr_loss": "2.486747",
+        "val_loss": "3.62297",
+        "pesq": "1.58269",
+        "stoi": "0.748303",
+        "sisnr": "5.67793",
+        "noInt_pesq": "1.891976",
+        "noInt_sisnr": "10.470499",
+        "wiInt_pesq": "1.273405",
+        "wiInt_sisnr": "0.885361"
+      }
+    ],
+    "report": {
+      "exp_dir": "/mnt/data/project/wxl_project/pse_exps/baseline_mono_gtcrn_noiseonly",
+      "model_name": "GTCRN_Half",
+      "ckpt_epoch": 120,
+      "params": 43232,
+      "vctk_dns_pse_test": {
+        "noisy": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.2212,
+            "stoi": 0.7114,
+            "sisnr": -1.5824,
+            "sdr": -1.5937,
+            "spk_sim": 0.5488
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.2942,
+              "stoi": 0.7559,
+              "sisnr": 0.4153,
+              "sdr": 0.405,
+              "spk_sim": 0.6667
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.1482,
+              "stoi": 0.6669,
+              "sisnr": -3.5802,
+              "sdr": -3.5925,
+              "spk_sim": 0.4308
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.1217,
+              "stoi": 0.5919,
+              "sisnr": -9.7497,
+              "sdr": -9.7762,
+              "spk_sim": 0.3615
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.1165,
+              "stoi": 0.6633,
+              "sisnr": -5.5312,
+              "sdr": -5.5341,
+              "spk_sim": 0.4767
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.1802,
+              "stoi": 0.7202,
+              "sisnr": -1.2215,
+              "sdr": -1.2252,
+              "spk_sim": 0.5785
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.2762,
+              "stoi": 0.7716,
+              "sisnr": 2.6697,
+              "sdr": 2.6472,
+              "spk_sim": 0.6492
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.4115,
+              "stoi": 0.8102,
+              "sisnr": 5.9206,
+              "sdr": 5.9198,
+              "spk_sim": 0.6779
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1052,
+              "stoi": 0.5952,
+              "sisnr": -7.3527,
+              "sdr": -7.3502,
+              "spk_sim": 0.2552
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.119,
+              "stoi": 0.6444,
+              "sisnr": -4.3451,
+              "sdr": -4.3441,
+              "spk_sim": 0.3569
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.154,
+              "stoi": 0.6912,
+              "sisnr": -1.99,
+              "sdr": -2.0213,
+              "spk_sim": 0.5076
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.2148,
+              "stoi": 0.7369,
+              "sisnr": -0.633,
+              "sdr": -0.6541,
+              "spk_sim": 0.6036
+            }
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.5568,
+            "stoi": 0.7436,
+            "sisnr": 5.1155,
+            "sdr": 6.342,
+            "spk_sim": 0.4882
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.8509,
+              "stoi": 0.8107,
+              "sisnr": 10.0,
+              "sdr": 10.5269,
+              "spk_sim": 0.6028
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.2627,
+              "stoi": 0.6764,
+              "sisnr": 0.231,
+              "sdr": 2.157,
+              "spk_sim": 0.3736
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.2636,
+              "stoi": 0.6365,
+              "sisnr": -0.1448,
+              "sdr": 2.8958,
+              "spk_sim": 0.3209
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.3833,
+              "stoi": 0.7117,
+              "sisnr": 3.3303,
+              "sdr": 4.8731,
+              "spk_sim": 0.4118
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.5512,
+              "stoi": 0.7573,
+              "sisnr": 5.7038,
+              "sdr": 6.549,
+              "spk_sim": 0.5048
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.6909,
+              "stoi": 0.7975,
+              "sisnr": 7.5173,
+              "sdr": 7.9683,
+              "spk_sim": 0.5746
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.8949,
+              "stoi": 0.8149,
+              "sisnr": 9.1707,
+              "sdr": 9.4238,
+              "spk_sim": 0.6287
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1439,
+              "stoi": 0.5738,
+              "sisnr": -6.8746,
+              "sdr": -4.2801,
+              "spk_sim": 0.2548
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.1751,
+              "stoi": 0.6458,
+              "sisnr": -1.9157,
+              "sdr": 0.4977,
+              "spk_sim": 0.3123
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.2827,
+              "stoi": 0.7172,
+              "sisnr": 3.0879,
+              "sdr": 4.7736,
+              "spk_sim": 0.4171
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.4491,
+              "stoi": 0.7689,
+              "sisnr": 6.6262,
+              "sdr": 7.6369,
+              "spk_sim": 0.5101
+            }
+          }
+        }
+      },
+      "voicebank_demand_test": {
+        "noisy": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.9799,
+            "stoi": 0.9211,
+            "sisnr": 8.4469,
+            "sdr": 8.4474,
+            "spk_sim": 0.9074
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.8173,
+            "stoi": 0.8772,
+            "sisnr": 15.2039,
+            "sdr": 15.0023,
+            "spk_sim": 0.7394
+          }
+        }
+      }
+    }
+  },
+  "Exp #2 pGTCRN_Half_V2 (spk=1.5, 1810spk)": {
+    "exp_dir": "exp2_pgtcrn_v2_multispk_spkloss",
+    "done": true,
+    "epochs_logged": 150,
+    "best_ckpt_epoch": 135,
+    "best_ckpt_score": 1.6704552260637284,
+    "curve": [
+      {
+        "ep": 1,
+        "tr_loss": "22.153948",
+        "val_loss": "13.598194",
+        "pesq": "1.16422",
+        "stoi": "0.617159",
+        "sisnr": "-18.319841",
+        "noInt_pesq": "1.188121",
+        "noInt_sisnr": "-17.197456",
+        "wiInt_pesq": "1.140294",
+        "wiInt_sisnr": "-19.442225"
+      },
+      {
+        "ep": 25,
+        "tr_loss": "5.850951",
+        "val_loss": "3.933486",
+        "pesq": "1.542539",
+        "stoi": "0.748129",
+        "sisnr": "5.604768",
+        "noInt_pesq": "1.758739",
+        "noInt_sisnr": "8.716322",
+        "wiInt_pesq": "1.326339",
+        "wiInt_sisnr": "2.493215"
+      },
+      {
+        "ep": 50,
+        "tr_loss": "5.418856",
+        "val_loss": "3.680192",
+        "pesq": "1.615278",
+        "stoi": "0.759983",
+        "sisnr": "6.123208",
+        "noInt_pesq": "1.862161",
+        "noInt_sisnr": "9.372442",
+        "wiInt_pesq": "1.368395",
+        "wiInt_sisnr": "2.873974"
+      },
+      {
+        "ep": 75,
+        "tr_loss": "5.261185",
+        "val_loss": "3.497134",
+        "pesq": "1.6355",
+        "stoi": "0.772024",
+        "sisnr": "6.730487",
+        "noInt_pesq": "1.895838",
+        "noInt_sisnr": "10.258636",
+        "wiInt_pesq": "1.375162",
+        "wiInt_sisnr": "3.202337"
+      },
+      {
+        "ep": 100,
+        "tr_loss": "5.187975",
+        "val_loss": "3.420593",
+        "pesq": "1.653107",
+        "stoi": "0.770943",
+        "sisnr": "6.802206",
+        "noInt_pesq": "1.918598",
+        "noInt_sisnr": "10.295485",
+        "wiInt_pesq": "1.387616",
+        "wiInt_sisnr": "3.308926"
+      },
+      {
+        "ep": 120,
+        "tr_loss": "5.111336",
+        "val_loss": "3.381041",
+        "pesq": "1.662062",
+        "stoi": "0.774558",
+        "sisnr": "6.943401",
+        "noInt_pesq": "1.931875",
+        "noInt_sisnr": "10.465913",
+        "wiInt_pesq": "1.392248",
+        "wiInt_sisnr": "3.420889"
+      },
+      {
+        "ep": 130,
+        "tr_loss": "5.163237",
+        "val_loss": "3.380213",
+        "pesq": "1.65916",
+        "stoi": "0.775686",
+        "sisnr": "6.981909",
+        "noInt_pesq": "1.929391",
+        "noInt_sisnr": "10.53018",
+        "wiInt_pesq": "1.388929",
+        "wiInt_sisnr": "3.433637"
+      },
+      {
+        "ep": 140,
+        "tr_loss": "5.0502",
+        "val_loss": "3.383582",
+        "pesq": "1.665757",
+        "stoi": "0.775145",
+        "sisnr": "6.935394",
+        "noInt_pesq": "1.936685",
+        "noInt_sisnr": "10.455471",
+        "wiInt_pesq": "1.39483",
+        "wiInt_sisnr": "3.415318"
+      },
+      {
+        "ep": 145,
+        "tr_loss": "5.09062",
+        "val_loss": "3.372069",
+        "pesq": "1.667551",
+        "stoi": "0.775639",
+        "sisnr": "6.988862",
+        "noInt_pesq": "1.939398",
+        "noInt_sisnr": "10.539683",
+        "wiInt_pesq": "1.395704",
+        "wiInt_sisnr": "3.438041"
+      },
+      {
+        "ep": 150,
+        "tr_loss": "5.11191",
+        "val_loss": "3.379374",
+        "pesq": "1.664579",
+        "stoi": "0.775332",
+        "sisnr": "6.960151",
+        "noInt_pesq": "1.934733",
+        "noInt_sisnr": "10.505023",
+        "wiInt_pesq": "1.394426",
+        "wiInt_sisnr": "3.415279"
+      }
+    ],
+    "report": {
+      "exp_dir": "/mnt/data/project/wxl_project/pse_exps/exp2_pgtcrn_v2_multispk_spkloss",
+      "model_name": "pGTCRN_Half_V2",
+      "ckpt_epoch": 135,
+      "params": 92102,
+      "vctk_dns_pse_test": {
+        "noisy": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.2212,
+            "stoi": 0.7114,
+            "sisnr": -1.5824,
+            "sdr": -1.5937,
+            "spk_sim": 0.5488
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.2942,
+              "stoi": 0.7559,
+              "sisnr": 0.4153,
+              "sdr": 0.405,
+              "spk_sim": 0.6667
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.1482,
+              "stoi": 0.6669,
+              "sisnr": -3.5802,
+              "sdr": -3.5925,
+              "spk_sim": 0.4308
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.1217,
+              "stoi": 0.5919,
+              "sisnr": -9.7497,
+              "sdr": -9.7762,
+              "spk_sim": 0.3615
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.1165,
+              "stoi": 0.6633,
+              "sisnr": -5.5312,
+              "sdr": -5.5341,
+              "spk_sim": 0.4767
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.1802,
+              "stoi": 0.7202,
+              "sisnr": -1.2215,
+              "sdr": -1.2252,
+              "spk_sim": 0.5785
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.2762,
+              "stoi": 0.7716,
+              "sisnr": 2.6697,
+              "sdr": 2.6472,
+              "spk_sim": 0.6492
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.4115,
+              "stoi": 0.8102,
+              "sisnr": 5.9206,
+              "sdr": 5.9198,
+              "spk_sim": 0.6779
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1052,
+              "stoi": 0.5952,
+              "sisnr": -7.3527,
+              "sdr": -7.3502,
+              "spk_sim": 0.2552
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.119,
+              "stoi": 0.6444,
+              "sisnr": -4.3451,
+              "sdr": -4.3441,
+              "spk_sim": 0.3569
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.154,
+              "stoi": 0.6912,
+              "sisnr": -1.99,
+              "sdr": -2.0213,
+              "spk_sim": 0.5076
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.2148,
+              "stoi": 0.7369,
+              "sisnr": -0.633,
+              "sdr": -0.6541,
+              "spk_sim": 0.6036
+            }
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.6078,
+            "stoi": 0.7706,
+            "sisnr": 6.3568,
+            "sdr": 5.4867,
+            "spk_sim": 0.6172
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.8588,
+              "stoi": 0.8206,
+              "sisnr": 10.0113,
+              "sdr": 7.0921,
+              "spk_sim": 0.6912
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.3569,
+              "stoi": 0.7207,
+              "sisnr": 2.7023,
+              "sdr": 3.8812,
+              "spk_sim": 0.5432
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.2876,
+              "stoi": 0.6677,
+              "sisnr": 0.9075,
+              "sdr": 3.0444,
+              "spk_sim": 0.4472
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.4327,
+              "stoi": 0.7411,
+              "sisnr": 4.5378,
+              "sdr": 4.7073,
+              "spk_sim": 0.5471
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.6114,
+              "stoi": 0.7852,
+              "sisnr": 7.1941,
+              "sdr": 5.9108,
+              "spk_sim": 0.6367
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.7662,
+              "stoi": 0.8212,
+              "sisnr": 8.8824,
+              "sdr": 6.67,
+              "spk_sim": 0.7032
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.9412,
+              "stoi": 0.838,
+              "sisnr": 10.2621,
+              "sdr": 7.1009,
+              "spk_sim": 0.7518
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1891,
+              "stoi": 0.6373,
+              "sisnr": -2.9445,
+              "sdr": 0.9095,
+              "spk_sim": 0.4404
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.2669,
+              "stoi": 0.6976,
+              "sisnr": 0.9704,
+              "sdr": 3.2365,
+              "spk_sim": 0.5078
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.4077,
+              "stoi": 0.7559,
+              "sisnr": 5.1102,
+              "sdr": 5.0689,
+              "spk_sim": 0.586
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.5638,
+              "stoi": 0.792,
+              "sisnr": 7.6729,
+              "sdr": 6.31,
+              "spk_sim": 0.6385
+            }
+          }
+        },
+        "no_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.5398,
+            "stoi": 0.7472,
+            "sisnr": 5.0151,
+            "sdr": 5.317,
+            "spk_sim": 0.5436
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.8144,
+              "stoi": 0.813,
+              "sisnr": 9.8009,
+              "sdr": 8.0792,
+              "spk_sim": 0.6651
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.2652,
+              "stoi": 0.6815,
+              "sisnr": 0.2293,
+              "sdr": 2.5548,
+              "spk_sim": 0.4221
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.2429,
+              "stoi": 0.641,
+              "sisnr": -0.4838,
+              "sdr": 2.5221,
+              "spk_sim": 0.3767
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.3711,
+              "stoi": 0.7135,
+              "sisnr": 3.2537,
+              "sdr": 4.381,
+              "spk_sim": 0.4699
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.5432,
+              "stoi": 0.7612,
+              "sisnr": 5.7235,
+              "sdr": 5.6908,
+              "spk_sim": 0.5632
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.6831,
+              "stoi": 0.8015,
+              "sisnr": 7.4961,
+              "sdr": 6.69,
+              "spk_sim": 0.6328
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.8588,
+              "stoi": 0.819,
+              "sisnr": 9.0861,
+              "sdr": 7.3011,
+              "spk_sim": 0.6754
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1358,
+              "stoi": 0.577,
+              "sisnr": -6.9563,
+              "sdr": -2.8385,
+              "spk_sim": 0.2647
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.175,
+              "stoi": 0.6467,
+              "sisnr": -1.9652,
+              "sdr": 1.4093,
+              "spk_sim": 0.3585
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.2975,
+              "stoi": 0.7265,
+              "sisnr": 3.1752,
+              "sdr": 4.8586,
+              "spk_sim": 0.4861
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.4523,
+              "stoi": 0.7758,
+              "sisnr": 6.6637,
+              "sdr": 6.7896,
+              "spk_sim": 0.5793
+            }
+          }
+        }
+      },
+      "voicebank_demand_test": {
+        "noisy": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.9799,
+            "stoi": 0.9211,
+            "sisnr": 8.4469,
+            "sdr": 8.4474,
+            "spk_sim": 0.9074
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 2.2027,
+            "stoi": 0.8941,
+            "sisnr": 15.2364,
+            "sdr": 9.1331,
+            "spk_sim": 0.8492
+          }
+        },
+        "no_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 2.3628,
+            "stoi": 0.9093,
+            "sisnr": 16.6321,
+            "sdr": 11.332,
+            "spk_sim": 0.8767
+          }
+        }
+      }
+    }
+  },
+  "Exp #2b pGTCRN_Half_V2 (spk=0.0, 1810spk)": {
+    "exp_dir": "exp2b_pgtcrn_v2_multispk_nospk",
+    "done": true,
+    "epochs_logged": 150,
+    "best_ckpt_epoch": 140,
+    "best_ckpt_score": 1.6783936824798584,
+    "curve": [
+      {
+        "ep": 1,
+        "tr_loss": "20.956674",
+        "val_loss": "12.599121",
+        "pesq": "1.169697",
+        "stoi": "0.613278",
+        "sisnr": "-18.721493",
+        "noInt_pesq": "1.195074",
+        "noInt_sisnr": "-17.557592",
+        "wiInt_pesq": "1.144294",
+        "wiInt_sisnr": "-19.885394"
+      },
+      {
+        "ep": 25,
+        "tr_loss": "5.274772",
+        "val_loss": "3.344252",
+        "pesq": "1.502354",
+        "stoi": "0.749392",
+        "sisnr": "5.765349",
+        "noInt_pesq": "1.695123",
+        "noInt_sisnr": "8.911159",
+        "wiInt_pesq": "1.309586",
+        "wiInt_sisnr": "2.61954"
+      },
+      {
+        "ep": 50,
+        "tr_loss": "4.913369",
+        "val_loss": "2.983779",
+        "pesq": "1.602086",
+        "stoi": "0.766388",
+        "sisnr": "6.627453",
+        "noInt_pesq": "1.850765",
+        "noInt_sisnr": "10.054805",
+        "wiInt_pesq": "1.353407",
+        "wiInt_sisnr": "3.200102"
+      },
+      {
+        "ep": 75,
+        "tr_loss": "4.691929",
+        "val_loss": "2.984306",
+        "pesq": "1.638806",
+        "stoi": "0.769393",
+        "sisnr": "6.610746",
+        "noInt_pesq": "1.900582",
+        "noInt_sisnr": "10.059537",
+        "wiInt_pesq": "1.37703",
+        "wiInt_sisnr": "3.161955"
+      },
+      {
+        "ep": 100,
+        "tr_loss": "4.606837",
+        "val_loss": "2.875369",
+        "pesq": "1.669629",
+        "stoi": "0.773234",
+        "sisnr": "6.993627",
+        "noInt_pesq": "1.946873",
+        "noInt_sisnr": "10.577604",
+        "wiInt_pesq": "1.392385",
+        "wiInt_sisnr": "3.40965"
+      },
+      {
+        "ep": 120,
+        "tr_loss": "4.494006",
+        "val_loss": "2.851748",
+        "pesq": "1.677101",
+        "stoi": "0.772205",
+        "sisnr": "6.920504",
+        "noInt_pesq": "1.951562",
+        "noInt_sisnr": "10.467768",
+        "wiInt_pesq": "1.40264",
+        "wiInt_sisnr": "3.37324"
+      },
+      {
+        "ep": 130,
+        "tr_loss": "4.484339",
+        "val_loss": "2.8328",
+        "pesq": "1.672444",
+        "stoi": "0.77404",
+        "sisnr": "7.011389",
+        "noInt_pesq": "1.946558",
+        "noInt_sisnr": "10.54696",
+        "wiInt_pesq": "1.39833",
+        "wiInt_sisnr": "3.475819"
+      },
+      {
+        "ep": 140,
+        "tr_loss": "4.571628",
+        "val_loss": "2.828288",
+        "pesq": "1.678394",
+        "stoi": "0.773368",
+        "sisnr": "6.979796",
+        "noInt_pesq": "1.952738",
+        "noInt_sisnr": "10.514467",
+        "wiInt_pesq": "1.404049",
+        "wiInt_sisnr": "3.445126"
+      },
+      {
+        "ep": 145,
+        "tr_loss": "4.590776",
+        "val_loss": "2.836777",
+        "pesq": "1.676217",
+        "stoi": "0.774343",
+        "sisnr": "6.979347",
+        "noInt_pesq": "1.951332",
+        "noInt_sisnr": "10.505973",
+        "wiInt_pesq": "1.401102",
+        "wiInt_sisnr": "3.452721"
+      },
+      {
+        "ep": 150,
+        "tr_loss": "4.53974",
+        "val_loss": "2.826908",
+        "pesq": "1.671225",
+        "stoi": "0.773095",
+        "sisnr": "7.00486",
+        "noInt_pesq": "1.944512",
+        "noInt_sisnr": "10.544732",
+        "wiInt_pesq": "1.397939",
+        "wiInt_sisnr": "3.464987"
+      }
+    ],
+    "report": {
+      "exp_dir": "/mnt/data/project/wxl_project/pse_exps/exp2b_pgtcrn_v2_multispk_nospk",
+      "model_name": "pGTCRN_Half_V2",
+      "ckpt_epoch": 140,
+      "params": 92102,
+      "vctk_dns_pse_test": {
+        "noisy": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.2212,
+            "stoi": 0.7114,
+            "sisnr": -1.5824,
+            "sdr": -1.5937,
+            "spk_sim": 0.5488
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.2942,
+              "stoi": 0.7559,
+              "sisnr": 0.4153,
+              "sdr": 0.405,
+              "spk_sim": 0.6667
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.1482,
+              "stoi": 0.6669,
+              "sisnr": -3.5802,
+              "sdr": -3.5925,
+              "spk_sim": 0.4308
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.1217,
+              "stoi": 0.5919,
+              "sisnr": -9.7497,
+              "sdr": -9.7762,
+              "spk_sim": 0.3615
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.1165,
+              "stoi": 0.6633,
+              "sisnr": -5.5312,
+              "sdr": -5.5341,
+              "spk_sim": 0.4767
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.1802,
+              "stoi": 0.7202,
+              "sisnr": -1.2215,
+              "sdr": -1.2252,
+              "spk_sim": 0.5785
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.2762,
+              "stoi": 0.7716,
+              "sisnr": 2.6697,
+              "sdr": 2.6472,
+              "spk_sim": 0.6492
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.4115,
+              "stoi": 0.8102,
+              "sisnr": 5.9206,
+              "sdr": 5.9198,
+              "spk_sim": 0.6779
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1052,
+              "stoi": 0.5952,
+              "sisnr": -7.3527,
+              "sdr": -7.3502,
+              "spk_sim": 0.2552
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.119,
+              "stoi": 0.6444,
+              "sisnr": -4.3451,
+              "sdr": -4.3441,
+              "spk_sim": 0.3569
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.154,
+              "stoi": 0.6912,
+              "sisnr": -1.99,
+              "sdr": -2.0213,
+              "spk_sim": 0.5076
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.2148,
+              "stoi": 0.7369,
+              "sisnr": -0.633,
+              "sdr": -0.6541,
+              "spk_sim": 0.6036
+            }
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.6118,
+            "stoi": 0.7657,
+            "sisnr": 6.2141,
+            "sdr": 5.6813,
+            "spk_sim": 0.5472
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.864,
+              "stoi": 0.8171,
+              "sisnr": 9.832,
+              "sdr": 7.4346,
+              "spk_sim": 0.6233
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.3596,
+              "stoi": 0.7143,
+              "sisnr": 2.5962,
+              "sdr": 3.928,
+              "spk_sim": 0.471
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.2933,
+              "stoi": 0.6602,
+              "sisnr": 0.8916,
+              "sdr": 3.1732,
+              "spk_sim": 0.3658
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.4309,
+              "stoi": 0.7343,
+              "sisnr": 4.483,
+              "sdr": 4.8496,
+              "spk_sim": 0.4668
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.6189,
+              "stoi": 0.7812,
+              "sisnr": 7.0897,
+              "sdr": 6.0978,
+              "spk_sim": 0.5663
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.7584,
+              "stoi": 0.817,
+              "sisnr": 8.5808,
+              "sdr": 6.8908,
+              "spk_sim": 0.639
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.9576,
+              "stoi": 0.8359,
+              "sisnr": 10.0253,
+              "sdr": 7.395,
+              "spk_sim": 0.6979
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1942,
+              "stoi": 0.6276,
+              "sisnr": -3.1505,
+              "sdr": 0.7932,
+              "spk_sim": 0.3796
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.2735,
+              "stoi": 0.6927,
+              "sisnr": 0.9471,
+              "sdr": 3.2679,
+              "spk_sim": 0.4271
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.4059,
+              "stoi": 0.7494,
+              "sisnr": 4.9729,
+              "sdr": 5.1707,
+              "spk_sim": 0.5067
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.5649,
+              "stoi": 0.7876,
+              "sisnr": 7.6152,
+              "sdr": 6.4802,
+              "spk_sim": 0.5707
+            }
+          }
+        },
+        "no_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.5321,
+            "stoi": 0.7464,
+            "sisnr": 5.0124,
+            "sdr": 5.4892,
+            "spk_sim": 0.5057
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.8042,
+              "stoi": 0.8119,
+              "sisnr": 9.7755,
+              "sdr": 8.4201,
+              "spk_sim": 0.6194
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.26,
+              "stoi": 0.6809,
+              "sisnr": 0.2493,
+              "sdr": 2.5582,
+              "spk_sim": 0.392
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.242,
+              "stoi": 0.6407,
+              "sisnr": -0.4227,
+              "sdr": 2.609,
+              "spk_sim": 0.3371
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.3632,
+              "stoi": 0.7115,
+              "sisnr": 3.249,
+              "sdr": 4.4582,
+              "spk_sim": 0.4296
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.5343,
+              "stoi": 0.7605,
+              "sisnr": 5.7432,
+              "sdr": 5.8558,
+              "spk_sim": 0.5224
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.6709,
+              "stoi": 0.8002,
+              "sisnr": 7.4509,
+              "sdr": 6.8957,
+              "spk_sim": 0.5954
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.8503,
+              "stoi": 0.8191,
+              "sisnr": 9.0415,
+              "sdr": 7.6271,
+              "spk_sim": 0.644
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1369,
+              "stoi": 0.5765,
+              "sisnr": -6.917,
+              "sdr": -2.9781,
+              "spk_sim": 0.2589
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.174,
+              "stoi": 0.6487,
+              "sisnr": -1.9133,
+              "sdr": 1.3484,
+              "spk_sim": 0.3321
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.2858,
+              "stoi": 0.7235,
+              "sisnr": 3.137,
+              "sdr": 4.8715,
+              "spk_sim": 0.4428
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.4435,
+              "stoi": 0.7747,
+              "sisnr": 6.6904,
+              "sdr": 6.9911,
+              "spk_sim": 0.5343
+            }
+          }
+        }
+      },
+      "voicebank_demand_test": {
+        "noisy": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.9799,
+            "stoi": 0.9211,
+            "sisnr": 8.4469,
+            "sdr": 8.4474,
+            "spk_sim": 0.9074
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 2.1055,
+            "stoi": 0.891,
+            "sisnr": 15.211,
+            "sdr": 9.8308,
+            "spk_sim": 0.7889
+          }
+        },
+        "no_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 2.3192,
+            "stoi": 0.9116,
+            "sisnr": 16.0806,
+            "sdr": 11.6605,
+            "spk_sim": 0.8309
+          }
+        }
+      }
+    }
+  },
+  "Exp #2 Mono C=24 (NoiseOnly, 1810spk+EQ)": {
+    "exp_dir": "exp2_baseline_mono_c24_multispk_eq",
+    "done": true,
+    "epochs_logged": 150,
+    "best_ckpt_epoch": 125,
+    "best_ckpt_score": 1.647581572532654,
+    "curve": [
+      {
+        "ep": 1,
+        "tr_loss": "17.646857",
+        "val_loss": "11.219157",
+        "pesq": "1.160486",
+        "stoi": "0.611411",
+        "sisnr": "-16.848037",
+        "noInt_pesq": "1.186954",
+        "noInt_sisnr": "-15.930259",
+        "wiInt_pesq": "1.134018",
+        "wiInt_sisnr": "-17.765816"
+      },
+      {
+        "ep": 25,
+        "tr_loss": "3.742155",
+        "val_loss": "4.260115",
+        "pesq": "1.508538",
+        "stoi": "0.747035",
+        "sisnr": "5.290967",
+        "noInt_pesq": "1.768545",
+        "noInt_sisnr": "9.729565",
+        "wiInt_pesq": "1.248532",
+        "wiInt_sisnr": "0.852368"
+      },
+      {
+        "ep": 50,
+        "tr_loss": "3.40831",
+        "val_loss": "3.823237",
+        "pesq": "1.565491",
+        "stoi": "0.748188",
+        "sisnr": "5.709652",
+        "noInt_pesq": "1.868317",
+        "noInt_sisnr": "10.465038",
+        "wiInt_pesq": "1.262666",
+        "wiInt_sisnr": "0.954267"
+      },
+      {
+        "ep": 75,
+        "tr_loss": "3.263772",
+        "val_loss": "3.737916",
+        "pesq": "1.608957",
+        "stoi": "0.749459",
+        "sisnr": "5.834444",
+        "noInt_pesq": "1.940302",
+        "noInt_sisnr": "10.74681",
+        "wiInt_pesq": "1.277611",
+        "wiInt_sisnr": "0.922077"
+      },
+      {
+        "ep": 100,
+        "tr_loss": "3.174166",
+        "val_loss": "3.707033",
+        "pesq": "1.632305",
+        "stoi": "0.755504",
+        "sisnr": "6.069836",
+        "noInt_pesq": "1.979009",
+        "noInt_sisnr": "11.133057",
+        "wiInt_pesq": "1.285602",
+        "wiInt_sisnr": "1.006616"
+      },
+      {
+        "ep": 120,
+        "tr_loss": "3.10221",
+        "val_loss": "3.659663",
+        "pesq": "1.639647",
+        "stoi": "0.755191",
+        "sisnr": "6.094728",
+        "noInt_pesq": "1.991932",
+        "noInt_sisnr": "11.173005",
+        "wiInt_pesq": "1.287362",
+        "wiInt_sisnr": "1.016452"
+      },
+      {
+        "ep": 130,
+        "tr_loss": "3.141933",
+        "val_loss": "3.634046",
+        "pesq": "1.641746",
+        "stoi": "0.754856",
+        "sisnr": "6.097704",
+        "noInt_pesq": "1.995193",
+        "noInt_sisnr": "11.207887",
+        "wiInt_pesq": "1.288299",
+        "wiInt_sisnr": "0.98752"
+      },
+      {
+        "ep": 140,
+        "tr_loss": "3.129806",
+        "val_loss": "3.704261",
+        "pesq": "1.641128",
+        "stoi": "0.756115",
+        "sisnr": "6.114559",
+        "noInt_pesq": "1.992817",
+        "noInt_sisnr": "11.208409",
+        "wiInt_pesq": "1.289439",
+        "wiInt_sisnr": "1.020708"
+      },
+      {
+        "ep": 145,
+        "tr_loss": "3.124269",
+        "val_loss": "3.629817",
+        "pesq": "1.646285",
+        "stoi": "0.7553",
+        "sisnr": "6.128033",
+        "noInt_pesq": "2.002196",
+        "noInt_sisnr": "11.232631",
+        "wiInt_pesq": "1.290374",
+        "wiInt_sisnr": "1.023434"
+      },
+      {
+        "ep": 150,
+        "tr_loss": "3.05696",
+        "val_loss": "3.646109",
+        "pesq": "1.641259",
+        "stoi": "0.755859",
+        "sisnr": "6.136753",
+        "noInt_pesq": "1.994372",
+        "noInt_sisnr": "11.219708",
+        "wiInt_pesq": "1.288147",
+        "wiInt_sisnr": "1.053798"
+      }
+    ],
+    "report": {
+      "exp_dir": "/mnt/data/project/wxl_project/pse_exps/exp2_baseline_mono_c24_multispk_eq",
+      "model_name": "GTCRN_Half",
+      "ckpt_epoch": 125,
+      "params": 61192,
+      "vctk_dns_pse_test": {
+        "noisy": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.2212,
+            "stoi": 0.7114,
+            "sisnr": -1.5824,
+            "sdr": -1.5937,
+            "spk_sim": 0.5488
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.2942,
+              "stoi": 0.7559,
+              "sisnr": 0.4153,
+              "sdr": 0.405,
+              "spk_sim": 0.6667
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.1482,
+              "stoi": 0.6669,
+              "sisnr": -3.5802,
+              "sdr": -3.5925,
+              "spk_sim": 0.4308
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.1217,
+              "stoi": 0.5919,
+              "sisnr": -9.7497,
+              "sdr": -9.7762,
+              "spk_sim": 0.3615
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.1165,
+              "stoi": 0.6633,
+              "sisnr": -5.5312,
+              "sdr": -5.5341,
+              "spk_sim": 0.4767
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.1802,
+              "stoi": 0.7202,
+              "sisnr": -1.2215,
+              "sdr": -1.2252,
+              "spk_sim": 0.5785
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.2762,
+              "stoi": 0.7716,
+              "sisnr": 2.6697,
+              "sdr": 2.6472,
+              "spk_sim": 0.6492
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.4115,
+              "stoi": 0.8102,
+              "sisnr": 5.9206,
+              "sdr": 5.9198,
+              "spk_sim": 0.6779
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1052,
+              "stoi": 0.5952,
+              "sisnr": -7.3527,
+              "sdr": -7.3502,
+              "spk_sim": 0.2552
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.119,
+              "stoi": 0.6444,
+              "sisnr": -4.3451,
+              "sdr": -4.3441,
+              "spk_sim": 0.3569
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.154,
+              "stoi": 0.6912,
+              "sisnr": -1.99,
+              "sdr": -2.0213,
+              "spk_sim": 0.5076
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.2148,
+              "stoi": 0.7369,
+              "sisnr": -0.633,
+              "sdr": -0.6541,
+              "spk_sim": 0.6036
+            }
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 2000,
+            "pesq": 1.6083,
+            "stoi": 0.7511,
+            "sisnr": 5.5522,
+            "sdr": 6.7656,
+            "spk_sim": 0.513
+          },
+          "by_condition": {
+            "no_interferer": {
+              "count": 1000,
+              "pesq": 1.9324,
+              "stoi": 0.8211,
+              "sisnr": 10.7336,
+              "sdr": 11.3997,
+              "spk_sim": 0.6318
+            },
+            "with_interferer": {
+              "count": 1000,
+              "pesq": 1.2842,
+              "stoi": 0.6811,
+              "sisnr": 0.3709,
+              "sdr": 2.1314,
+              "spk_sim": 0.3941
+            }
+          },
+          "by_snr_db": {
+            "-5.0": {
+              "count": 400,
+              "pesq": 1.2908,
+              "stoi": 0.6467,
+              "sisnr": 0.2565,
+              "sdr": 3.0461,
+              "spk_sim": 0.3458
+            },
+            "0.0": {
+              "count": 400,
+              "pesq": 1.4267,
+              "stoi": 0.7192,
+              "sisnr": 3.7124,
+              "sdr": 5.1923,
+              "spk_sim": 0.4333
+            },
+            "5.0": {
+              "count": 400,
+              "pesq": 1.6011,
+              "stoi": 0.7651,
+              "sisnr": 6.2071,
+              "sdr": 7.0395,
+              "spk_sim": 0.5297
+            },
+            "10.0": {
+              "count": 400,
+              "pesq": 1.7598,
+              "stoi": 0.8044,
+              "sisnr": 7.934,
+              "sdr": 8.4602,
+              "spk_sim": 0.605
+            },
+            "15.0": {
+              "count": 400,
+              "pesq": 1.9632,
+              "stoi": 0.8201,
+              "sisnr": 9.6513,
+              "sdr": 10.0898,
+              "spk_sim": 0.6511
+            }
+          },
+          "by_sir_db": {
+            "-5.0": {
+              "count": 250,
+              "pesq": 1.1448,
+              "stoi": 0.5718,
+              "sisnr": -7.0944,
+              "sdr": -4.5853,
+              "spk_sim": 0.2565
+            },
+            "0.0": {
+              "count": 250,
+              "pesq": 1.1813,
+              "stoi": 0.6453,
+              "sisnr": -1.9266,
+              "sdr": 0.2725,
+              "spk_sim": 0.3309
+            },
+            "5.0": {
+              "count": 250,
+              "pesq": 1.3045,
+              "stoi": 0.7251,
+              "sisnr": 3.317,
+              "sdr": 4.7602,
+              "spk_sim": 0.4487
+            },
+            "10.0": {
+              "count": 250,
+              "pesq": 1.506,
+              "stoi": 0.7821,
+              "sisnr": 7.1876,
+              "sdr": 8.0783,
+              "spk_sim": 0.5405
+            }
+          }
+        }
+      },
+      "voicebank_demand_test": {
+        "noisy": {
+          "overall": {
+            "count": 824,
+            "pesq": 1.9799,
+            "stoi": 0.9211,
+            "sisnr": 8.4469,
+            "sdr": 8.4474,
+            "spk_sim": 0.9074
+          }
+        },
+        "with_enroll": {
+          "overall": {
+            "count": 824,
+            "pesq": 2.3222,
+            "stoi": 0.9076,
+            "sisnr": 16.9898,
+            "sdr": 16.9895,
+            "spk_sim": 0.8218
+          }
+        }
+      }
+    }
+  }
+}
